@@ -1,0 +1,69 @@
+import { useState } from 'react'
+import { createBrowserRouter,RouterProvider } from 'react-router-dom'
+import './App.css'
+import Layout from './Components/Layout/Layout'
+import Home from './Components/Home/Home'
+import AboutUs from './Components/AboutUs/AboutUs'
+import BookICU from './Components/BookICU/BookICU' 
+import ProtectedRoute from './Components/ProtectedRoute/ProtectedRoute'      
+import HelpCenter from './Components/HelpCenter/HelpCenter'
+import LegalAffairs from './Components/LegalAffairs/LegalAffairs'
+import MyAccount from './Components/MyAccount/MyAccount'
+import BookingRequests from './Components/BookingRequests/BookingRequests'
+import BookNow from './Components/BookNow/BookNow'
+import MedicalStaff from './Components/MedicalStaff/MedicalStaff'
+import Testimonials from './Components/Testimonials/Testimonials'
+import OurServices from './Components/OurServices/OurServices'
+import ContactUs from './Components/ContactUs/ContactUs'
+import PrivacyPolicy from './Components/PrivacyPolicy/PrivacyPolicy'
+import TermsAndConditions from './Components/TermsAndConditions/TermsAndConditions'
+import IntensiveCare from './Components/IntensiveCare/IntensiveCare'
+import Incubators from './Components/Incubators/Incubators'
+import IncubatorDetails from './Components/IncubatorDetails/IncubatorDetails'
+import BookIncubator from './Components/BookIncubator/BookIncubator'
+import ICUDetails from './Components/ICUDetails/ICUDetails'
+import ConfirmBookingIcu from './Components/ConfirmBookingIcu/ConfirmBookingIcu'
+import ConfirmBookingIcb from './Components/ConfirmBookingIcb/ConfirmBookingIcb'
+import ConfirmBookingMS from './Components/ConfirmBookingMS/ConfirmBookingMS'
+import NotFound from './Components/NotFound/NotFound' 
+
+export default  function App() {
+  let routers=createBrowserRouter([
+    {path:'/',element:<Layout/>,children:[
+      {index:true,element :<Home/>},
+      {path:'AboutUs',element :<AboutUs/>},
+      {path:'BookICU',element :<BookICU/>},
+      {path:'HelpCenter',element :<HelpCenter/>},
+      {path:'LegalAffairs',element :<LegalAffairs/>},
+      {path:'MyAccount',element :<MyAccount/>},
+      {path:'BookingRequests',element :<BookingRequests/>},
+      {path:'BookNow',element :<BookNow/>},
+      {path:'MedicalStaff',element :<MedicalStaff/>},
+      {path:'Testimonials',element :<Testimonials/>},
+      {path:'OurServices',element :<OurServices/>},
+      {path:'ContactUs',element :<ContactUs/>},
+      {path:'PrivacyPolicy',element :<PrivacyPolicy/>},
+      {path:'TermsAndConditions',element :<TermsAndConditions/>},
+      {path:'IntensiveCare',element :<IntensiveCare/>},
+      {path:'Incubators',element :<Incubators/>},
+      {path:'IncubatorDetails',element :<IncubatorDetails/>},
+      {path:'BookIncubator',element :<BookIncubator/>},
+      {path:'ICUDetails',element :<ICUDetails/>},
+      {path:'ConfirmBookingIcu',element :<ConfirmBookingIcu/>},
+      {path:'ConfirmBookingIcb',element :<ConfirmBookingIcb/>},
+      {path:'ConfirmBookingMS',element :<ConfirmBookingMS/>},
+      {path :'*',element :<NotFound/>}
+    ]
+
+    }
+  ])
+
+  return (
+    
+      <>
+  <RouterProvider router={routers}/>
+      </>
+  )
+}
+
+

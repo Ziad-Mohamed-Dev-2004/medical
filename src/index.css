@@ -1,0 +1,98 @@
+body{
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+*{
+    box-sizing: border-box;
+}
+
+:root{
+    --primary-Blue: #287CA1;
+    --secondary-Green: #70B44F;
+    --Dark-Blue: #083345;
+    --Dark-Green: #142406;
+    --Gray: #5C7681;
+
+    --transition-duration: 0.2s;
+}
+
+.primary-Blue{
+    color: var(--primary-Blue);
+}
+.secondary-Green{
+    color: var(--secondary-Green);
+}
+.Dark-Blue{
+    color: var(--Dark-Blue);
+}
+.Dark-Green{
+    color: var(--Dark-Green);
+}
+.Gray{
+    color: var(--Gray);
+}
+
+.bg-primary-Blue{
+    background-color: var(--primary-Blue);
+}
+.bg-Dark-Blue{
+    background-color: var(--Dark-Blue);
+}
+
+.bg-secondary-Green{
+    background-color: var(--secondary-Green);
+}
+.bg-Dark-Green{
+    background-color: var(--Dark-Green);
+}
+.bg-Gray{
+    background-color: var(--Gray);
+}
+
+.border-Blue{
+    background-color: #fff;
+    border: var(--primary-Blue) 1px solid;
+    box-shadow: var(--primary-Blue) 0px 0px 20px;
+    
+}
+.navLiMain{
+    border-bottom: 3px solid var(--secondary-Green);
+    transition: var(--transition-duration);
+}
+.navLi{
+    border-bottom: 3px solid transparent;
+    transition: var(--transition-duration);
+}
+.navLi:hover{
+    color: var(--primary-Blue);
+    border-bottom: var(--secondary-Green) 3px solid;
+    transition: var(--transition-duration);
+}
+.btn-Blue{
+    background-color: var(--primary-Blue);
+    color: white;
+    transition: all 0.2s ease;
+}
+.btn-Blue:hover{
+    color: #fff;
+    border-color: var(--secondary-Green);
+    background-color: var(--secondary-Green); 
+    box-shadow: var(--secondary-Green) 0px 0px 10px;
+}
+.btn-outline-Blue {
+    color: var(--Dark-Blue); 
+    border-color: var(--primary-Blue); 
+    transition: all 0.2s ease;
+}
+
+.btn-outline-Blue:hover {
+    color: #fff;
+    border-color: var(--secondary-Green);
+    background-color: var(--secondary-Green); 
+    box-shadow: var(--secondary-Green) 0px 0px 10px;
+}
+.border-Green {
+    border-top: color-mix(in srgb, var(--secondary-Green) 50%, transparent) 3px solid;
+    border-bottom: color-mix(in srgb, var(--secondary-Green) 50%, transparent) 3px solid;
+}

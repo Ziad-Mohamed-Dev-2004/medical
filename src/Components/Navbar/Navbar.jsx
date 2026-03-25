@@ -24,8 +24,8 @@ export default function Navbar() {
       </ul>
 
       <ul className='d-flex align-items-center ms-5 mb-lg-0 me-auto'>
-        <li className="nav-link ms-2"><button className="btn btn-outline-Blue w-100 fw-bold">تسجيل الدخول</button></li>
-        <li className="nav-link"><button className="btn btn-Blue  w-100">انشاء حساب</button></li>
+        <li className="nav-link ms-2"><Link to='/Login'><button className="btn btn-outline-Blue w-100 fw-bold">تسجيل الدخول</button></Link> </li>
+        <li className="nav-link"><Link to='/Register'><button className="btn btn-Blue  w-100">انشاء حساب</button></Link></li>
       </ul>
 
     </div>

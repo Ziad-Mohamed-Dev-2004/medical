@@ -80,6 +80,17 @@ body{
     background-color: var(--secondary-Green); 
     box-shadow: var(--secondary-Green) 0px 0px 10px;
 }
+.btn-Green{
+    background-color: var(--secondary-Green);
+    color: white;
+    transition: all 0.2s ease;
+}
+.btn-Green:hover{
+    color: #fff;
+    border-color: var(--primary-Blue);
+    background-color: var(--primary-Blue); 
+    box-shadow: var(--primary-Blue) 0px 0px 10px;
+}
 .btn-outline-Blue {
     color: var(--Dark-Blue); 
     border-color: var(--primary-Blue); 

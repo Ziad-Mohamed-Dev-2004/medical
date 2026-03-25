@@ -25,12 +25,17 @@ import ICUDetails from './Components/ICUDetails/ICUDetails'
 import ConfirmBookingIcu from './Components/ConfirmBookingIcu/ConfirmBookingIcu'
 import ConfirmBookingIcb from './Components/ConfirmBookingIcb/ConfirmBookingIcb'
 import ConfirmBookingMS from './Components/ConfirmBookingMS/ConfirmBookingMS'
+import Login from './Components/Login/Login'
+import Register from './Components/Register/Register'
 import NotFound from './Components/NotFound/NotFound' 
 
 export default  function App() {
   let routers=createBrowserRouter([
     {path:'/',element:<Layout/>,children:[
       {index:true,element :<Home/>},
+      {path:'AboutUs',element :<AboutUs/>},
+      {path:'Register',element :<Register/>},
+      {path:'Login',element :<Login/>},
       {path:'AboutUs',element :<AboutUs/>},
       {path:'BookICU',element :<BookICU/>},
       {path:'HelpCenter',element :<HelpCenter/>},

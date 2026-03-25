@@ -45,33 +45,42 @@ export default function Home() {
 
   {/* section3 our services */}
 
-  <div className="">
-    <div className="text-center my-5 ">
-      <h2 className="Dark-Green fw-bold ">خدماتنا</h2>
+  <div className="pb-5 pt-4">
+    <div className="text-center mb-5 ">
+      <h2 className="Dark-Green fw-bold " style={{fontSize:35}}>خدماتنا</h2>
       <p className="Gray fs-5">نقدم مجموعة متنوعة من الخدمات الطبية لتقديم أفضل رعاية صحية</p>
     </div>
-    <div className="row justify-content-center align-items-center g-5">
+    <div className="row justify-content-center align-items-top gx-5 p-5  ">
       
-      <div className="col-3 mx-5 row ">
-        <Link to='/Incubators'>
-        <img src={serv1} className='w-75' alt="" />
+      <div className="col-3 mx-5 row service rounded-3 h-25">
+        <Link to='/Incubators' className='text-decoration-none'>
+        <div className="text-center w-100">
+        
+        <img src={serv1} className='w-75 pb-3' alt="" />
         <h3 className="text-center primary-Blue fs-4">اعرف أماكن الحضانات المتاحة واحجز لطفلك بسهولة</h3>
+        
+        </div>
         </Link>
       </div>
       
       
-      <div className="col-3 mx-5">
-        <Link to='/IntensiveCare'>
-        <img src={serv2} className='w-75' alt="" />
+      <div className="col-3 mx-5  service rounded-3 h-25"> 
+        <Link to='/IntensiveCare' className='text-decoration-none'>
+        <div className="text-center w-100">
+        
+        <img src={serv2} className='w-75 pb-3 ' alt="" />
         <h3 className="text-center primary-Blue fs-4">اعرف المستشفيات المتاح فيها عناية مركزة واحجز فورًا</h3>
-        </Link>
+        
+      </div>
+      </Link>
       </div>
       
-      
-      <div className="col-3 mx-5">
-        <Link to='/MedicalStaff'>
-        <img src={serv3} className='w-75' alt="" />
+      <div className="col-3 mx-5 service rounded-3 h-25">
+        <Link to='/MedicalStaff' className='text-decoration-none'>
+        <div className="text-center w-100">
+        <img src={serv3} className='w-75 pb-3' alt="" />
         <h3 className="text-center primary-Blue fs-4">احجز أو اطلب طاقم طبي للمتابعة في المنزل أو أي مكان</h3>
+        </div>
         </Link>
       </div>
       

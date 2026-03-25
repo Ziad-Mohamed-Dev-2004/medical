@@ -107,3 +107,13 @@ body{
     border-top: color-mix(in srgb, var(--secondary-Green) 50%, transparent) 3px solid;
     border-bottom: color-mix(in srgb, var(--secondary-Green) 50%, transparent) 3px solid;
 }
+
+.service{
+    transition: all 0.4s ease;
+    border: transparent 1px solid;
+}
+.service:hover{
+    box-shadow: var(--secondary-Green) 0px 0px 20px;
+    border: var(--secondary-Green) 1px solid;
+    transform: translateY(-25px);
+}

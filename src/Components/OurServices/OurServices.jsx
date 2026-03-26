@@ -1,13 +1,12 @@
-
 import 'bootstrap/dist/css/bootstrap.min.css';
 import styles from "./OurServices.module.css";
 
-function App() {
+function OurServices() {
   return (
     <div className={styles.app} dir="rtl">
 
       {/* Navbar */}
-      <nav className="navbar navbar-expand-lg bg-white shadow-sm px-4">
+      <nav className={`${styles.navbar} navbar navbar-expand-lg shadow-sm px-4`}>
         <div className="container d-flex justify-content-between align-items-center">
 
           {/* اليوزر (هيظهر يمين بسبب RTL) */}
@@ -25,13 +24,13 @@ function App() {
 
           {/* اللينكات في النص */}
           <div className="d-flex gap-4">
-            <a href="#" className="nav-link">الرئيسية</a>
-            <a href="#" className="nav-link">احجز الآن</a>
-            <a href="#" className="nav-link">طلبات الحجز</a>
+            <a href="#" className={styles['nav-link']}>الرئيسية</a>
+            <a href="#" className={styles['nav-link']}>احجز الآن</a>
+            <a href="#" className={styles['nav-link']}>طلبات الحجز</a>
           </div>
 
           {/* اللوجو شمال */}
-          <a className="navbar-brand fw-bold" href="#">
+          <a className={`${styles['navbar-brand']} fw-bold`} href="#">
             شفاء
           </a>
 
@@ -40,11 +39,11 @@ function App() {
 
       {/* الكارد */}
       <div className="container d-flex justify-content-center mt-5">
-        <div className="card p-4 text-center shadow-sm" style={{ width: "600px" }}>
+        <div className={`${styles.card} p-4 text-center shadow-sm`} style={{ width: "600px" }}>
 
-          <h4 className="fw-bold mb-3">خدمات رعاية طبية متكاملة</h4>
+          <h4 className="fw-bold mb-3 text-end">خدمات رعاية طبية متكاملة</h4>
 
-          <p className="text-muted mb-4">
+          <p className="text-muted mb-4 text-end">
             نوفر مجموعة متنوعة من خدمات الرعاية الصحية التي تشمل:
           </p>
 
@@ -52,13 +51,13 @@ function App() {
             
             {/* ليستة */}
             <div className="col-md-6 text-end">
-              <ul className="list-unstyled">
-                <li className="mb-2"> حجز حضانات الأطفال</li>
-                <li className="mb-2"> حجز عنايات مركزة</li>
-                <li className="mb-2"> خدمات التمريض المنزلي</li>
-                <li className="mb-2"> رعاية كبار السن</li>
-                <li className="mb-2"> متابعة الحالات بعد العمليات</li>
-                <li className="mb-2"> توفير طاقم رعاية متخصص</li>
+              <ul className="list-unstyled m-0 p-0 w-100">
+                <li className="mb-2">• حجز حضانات الأطفال</li>
+                <li className="mb-2">• حجز عنايات مركزة</li>
+                <li className="mb-2">• خدمات التمريض المنزلي</li>
+                <li className="mb-2">• رعاية كبار السن</li>
+                <li className="mb-2">• متابعة الحالات بعد العمليات</li>
+                <li className="mb-2">• توفير طاقم رعاية متخصص</li>
               </ul>
             </div>
 
@@ -84,4 +83,4 @@ function App() {
   );
 }
 
-export default App;
+export default OurServices;

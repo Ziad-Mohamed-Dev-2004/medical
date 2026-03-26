@@ -7,7 +7,7 @@ import part4 from '../../assets/part4.jpg'
 export default function Sec2PartenersHome() {
   return <>
         {/* section2 parteners */}
-  <div className=" text-center mt-5 border-Green py-3">
+  <div className=" text-center mt-5 border-Green-top-bottom py-3">
     <h2 className='Dark-Green  fs-1'>شركاؤنا</h2>
     <p className='Gray fs-5'>نتعاون مع عدد من المستشفيات والمراكز الطبية الموثوقة لتوفير أفضل خدمات الرعاية الصحية</p>
     <div className='row   justify-content-center align-items-center  mt-4 pt-1'>

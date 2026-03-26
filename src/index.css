@@ -103,7 +103,7 @@ body{
     background-color: var(--secondary-Green); 
     box-shadow: var(--secondary-Green) 0px 0px 10px;
 }
-.border-Green {
+.border-Green-top-bottom {
     border-top: color-mix(in srgb, var(--secondary-Green) 50%, transparent) 3px solid;
     border-bottom: color-mix(in srgb, var(--secondary-Green) 50%, transparent) 3px solid;
 }
@@ -116,4 +116,21 @@ body{
     box-shadow: var(--secondary-Green) 0px 0px 20px;
     border: var(--secondary-Green) 1px solid;
     transform: translateY(-25px);
+}
+
+input, textarea{
+    border: transparent 2px solid;
+    transition: all 0.2s ease;
+
+}
+input:focus{
+        border: var(--secondary-Green) 3px solid !important;
+        box-shadow: var(--secondary-Green) 0px 0px 10px !important; 
+}
+.form-check-input:checked {
+    background-color: var(--secondary-Green);
+    border-color: var(--secondary-Green);
+}
+.border-Green{
+    border: var(--secondary-Green) 2px solid;
 }

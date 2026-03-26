@@ -17,12 +17,11 @@ function App() {
             </a>
 
             {/* Links في النص */}
-            <div className="d-flex gap-3 ">
-                <a href="#" className="nav-link">الرئيسية</a>
-                <a href="#" className="nav-link">احجز الآن</a>
-                <a href="#" className="nav-link">طلبات الحجز</a>
-            </div>
-
+   <div className="d-flex gap-3">
+      <a href="#" className="text-decoration-none">الرئيسية</a>
+     <a href="#" className="text-decoration-none">احجز الآن</a>
+      <a href="#" className="text-decoration-none">طلبات الحجز</a>
+   </div> 
             {/* User شمال */}
             <div className="d-flex align-items-center gap-2 ">
                 <img src="https://via.placeholder.com/40"

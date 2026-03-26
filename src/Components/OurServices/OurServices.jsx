@@ -2,44 +2,13 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import style from './OurServices.module.css';
 
 export default function OurServices() {
-  return (
-    <>
+  return <>
       <div className={style.app} dir="rtl">
 
-        {/* Navbar */}
-        <nav className={`${style.navbar} navbar navbar-expand-lg shadow-sm px-4`}>
-          <div className="container d-flex justify-content-between align-items-center">
-
-            {/* اليوزر */}
-            <div className="d-flex align-items-center gap-2">
-              <img
-                src="https://via.placeholder.com/40"
-                alt="user"
-                className="rounded-circle"
-              />
-              <div className="text-end">
-                <div className="fw-bold">علي عماد</div>
-                <small className="text-muted">الفلل بنها القليوبية</small>
-              </div>
-            </div>
-
-            {/* اللينكات */}
-            <div className="d-flex gap-4">
-              <a href="#" className={style['nav-link']}>الرئيسية</a>
-              <a href="#" className={style['nav-link']}>احجز الآن</a>
-              <a href="#" className={style['nav-link']}>طلبات الحجز</a>
-            </div>
-
-            {/* اللوجو */}
-            <a className={`${style['navbar-brand']} fw-bold`} href="#">
-              شفاء
-            </a>
-
-          </div>
-        </nav>
+        
 
         {/* الكارد */}
-        <div className="container d-flex justify-content-center mt-5">
+        <div className="container d-flex justify-content-center ">
           <div className={`${style.card} p-4 text-center shadow-sm`} style={{ width: "600px" }}>
 
             <h4 className="fw-bold mb-3 text-end">خدمات رعاية طبية متكاملة</h4>
@@ -82,5 +51,5 @@ export default function OurServices() {
 
       </div>
     </>
-  );
+  
 }

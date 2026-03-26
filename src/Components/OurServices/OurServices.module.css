@@ -1,1 +1,65 @@
-.OurServices {}
+
+/* OurServices.module.css */
+
+/* الصفحة الرئيسية */
+.app {
+  background-color: #f8f9fa; /* خلفية الصفحة فاتحة */
+  font-family: "Tajawal", sans-serif; /* خط عربي نظيف */
+  min-height: 100vh;
+  padding-bottom: 50px;
+}
+
+/* الكارد */
+.card {
+  background-color: #ffffff; /* خلفية بيضاء للكارد */
+  border: 1px solid #cce5cc; /* حدود خفيفة خضراء */
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05); /* ظل خفيف */
+}
+
+/* عنوان الكارد */
+.cardTitle {
+  color: #31708f; /* لون أزرق غامق متناسق */
+  font-size: 1.5rem;
+}
+
+/* الفقرة تحت العنوان */
+.cardText {
+  color: #6c757d; /* رمادي هادئ */
+  font-size: 1rem;
+}
+
+/* قائمة الخدمات */
+.cardListItem {
+  color: #31708f; /* نفس لون العنوان */
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* الفقرة الأخيرة */
+.cardFooter {
+  color: #3c763d; /* لون أخضر للتأكيد */
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* Navbar */
+.navbar {
+  background-color: #ffffff;
+}
+
+.navLink {
+  color: #31708f;
+  font-weight: 500;
+}
+
+.navLinkHover:hover {
+  color: #23527c;
+}
+
+.navbarBrand {
+  color: #3c763d;
+  font-size: 1.4rem;
+}
+

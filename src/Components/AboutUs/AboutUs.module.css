@@ -1,1 +1,44 @@
-.AboutUs {}
+/* خلفية الصفحة */
+.app {
+  background-color: #f4f8ff;
+}
+
+/* اللوجو */
+.logo {
+  color: #198754;
+}
+
+/* الأزرار */
+.btn-outline-primary {
+  border-color: #0d6efd;
+  color: #0d6efd;
+}
+
+.btn-outline-primary:hover {
+  background-color: #0d6efd;
+  color: white;
+}
+
+/* الكارد */
+.main-card {
+  background: white;
+  border: 1px solid #0d6efd;
+  border-radius: 10px;
+  margin: 60px auto;
+  padding: 25px;
+  width: 60%;
+}
+
+/* العنوان */
+.main-card h2 {
+  color: #0d6efd;
+}
+
+/* الجملة */
+.main-card h5 {
+  color: #198754;
+}
+.main-card p {
+  color: #000;
+  font-weight: 500;
+}

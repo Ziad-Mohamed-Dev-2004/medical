@@ -1,5 +1,6 @@
 
 import React, { useState } from "react";
+import "./AboutUs.module.css"; 
 
 export default function AboutUs() {
   const [showBooking, setShowBooking] = useState(false);
@@ -26,7 +27,7 @@ export default function AboutUs() {
   };
 
   return (
-    <div dir="rtl">
+   <div className="container" dir="rtl">
       <h2>شفاء</h2>
 
       <a href="#" onClick={handleBooking}>احجز الآن</a> |{" "}

@@ -1,12 +1,13 @@
-import 'bootstrap/dist/css/bootstrap.min.css';
-import styles from "./OurServices.module.css";
+import'bootstrap/dist/css/bootstrap.min.css';
+import style from'./OurServices.module.css';
 
 function OurServices() {
   return (
-    <div className={styles.app} dir="rtl">
+    <div className={style.app} dir="rtl">
+      
 
       {/* Navbar */}
-      <nav className={`${styles.navbar} navbar navbar-expand-lg shadow-sm px-4`}>
+      <nav className={`${style.navbar} navbar navbar-expand-lg shadow-sm px-4`}>
         <div className="container d-flex justify-content-between align-items-center">
 
           {/* اليوزر (هيظهر يمين بسبب RTL) */}
@@ -39,7 +40,7 @@ function OurServices() {
 
       {/* الكارد */}
       <div className="container d-flex justify-content-center mt-5">
-        <div className={`${styles.card} p-4 text-center shadow-sm`} style={{ width: "600px" }}>
+        <div className={`${style.card} p-4 text-center shadow-sm`} style={{ width: "600px" }}>
 
           <h4 className="fw-bold mb-3 text-end">خدمات رعاية طبية متكاملة</h4>
 
@@ -80,6 +81,7 @@ function OurServices() {
       </div>
 
     </div>
+     
   );
 }
 

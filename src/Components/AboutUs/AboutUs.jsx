@@ -1,123 +1,65 @@
 
-import React, { useState } from "react";
-import "./AboutUs.module.css"; 
+import 'bootstrap/dist/css/bootstrap.min.css';
+import "./AboutUs.module.css";
+import { useEffect } from "react";
 
-export default function AboutUs() {
-  const [showBooking, setShowBooking] = useState(false);
-  const [showRequests, setShowRequests] = useState(false);
-  const [bookings, setBookings] = useState([]);
-  const [name, setName] = useState("");
-  const [service, setService] = useState("");
-
-  const handleBooking = () => {
-    setShowBooking(true);
-    setShowRequests(false);
-  };
-
-  const handleRequests = () => {
-    setShowRequests(true);
-    setShowBooking(false);
-  };
-
-  const confirmBooking = () => {
-    const newBooking = { name, service };
-    setBookings([...bookings, newBooking]);
-    setName("");
-    setService("");
-  };
+function App() {
+useEffect(() => {
+    document.body.dir = "rtl";
+  }, []);
 
   return (
-   <div className="container" dir="rtl">
-      <h2>شفاء</h2>
+<div className="app">
 
-      <a href="#" onClick={handleBooking}>احجز الآن</a> |{" "}
-      <a href="#" onClick={handleRequests}>طلبات الحجز</a>
+    <nav className="navbar navbar-expand-lg shadow-sm bg-white">
+        <div className="container d-flex justify-content-between align-items-center">
 
-      <hr />
+            {/* Logo يمين */}
+            <a className="navbar-brand fw-bold logo " href="#">
+                شفاء
+            </a>
 
-      <h1>Shifa</h1>
+            {/* Links في النص */}
+            <div className="d-flex gap-3 ">
+                <a href="#" className="nav-link">الرئيسية</a>
+                <a href="#" className="nav-link">احجز الآن</a>
+                <a href="#" className="nav-link">طلبات الحجز</a>
+            </div>
 
-      <p>رعاية طبية آمنة ... لأن صحة أحبائك أولويتنا</p>
+            {/* User شمال */}
+            <div className="d-flex align-items-center gap-2 ">
+                <img src="https://via.placeholder.com/40"
+                     alt="user"
+                     className="rounded-circle" />
+                <div className="text-end">
+                    <div className="fw-bold">علي عماد</div>
+                    <small className="text-muted">الفلل بنها القليوبية</small>
+                    <div>👤</div>
+                </div>
+            </div>
 
-      <p>
-        شفاء منصة رقمية متخصصة تربطك بمقدمي الرعاية الصحية، لتساعدك في العثور على
-        الحضانات، العنايات المركزة، والطاقم الطبي المتاح بسهولة وسرعة.
-        نوفر لك إمكانية معرفة الأماكن المتوفرة والاطلاع على التفاصيل واختيار
-        الرعاية المناسبة في الوقت الذي تحتاجه.
-      </p>
-
-      <button onClick={handleBooking}>احجز الآن</button>
-
-      {/* نموذج الحجز */}
-      {showBooking && (
-        <div>
-          <h3>احجز موعد</h3>
-
-          <input
-            type="text"
-            placeholder="اسمك"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          />
-          <br /><br />
-
-          <input
-            type="text"
-            placeholder="الخدمة المطلوبة"
-            value={service}
-            onChange={(e) => setService(e.target.value)}
-          />
-          <br /><br />
-
-          <button onClick={confirmBooking}>تأكيد الحجز</button>
         </div>
-      )}
+    </nav>
 
-      {/* طلبات الحجز */}
-      {showRequests && (
-        <div>
-          <h3>طلبات الحجز</h3>
-          <ul>
-            {bookings.map((b, index) => (
-              <li key={index}>
-                {b.name} - {b.service}
-              </li>
-            ))}
-          </ul>
+    <div className="container d-flex justify-content-center">
+        <div className="main-card text-center mt-5 p-4">
+            <h3 className="fw-bold text-primary">شفاء</h3>
+
+            <h5 className="text-success my-3">
+                رعاية طبية آمنة... لأن صحة أحبائك أولويتنا
+            </h5>
+
+            <p className="text-muted">
+                شفاء منصة رقمية متخصصة تربطك بمقدمي الرعاية الصحية، لتساعدك في العثور على الحضانات،
+                العنايات المركزة، والطاقم الطبي المتاح بسهولة وسرعة. نوفر لك إمكانية معرفة الأماكن المتوفرة والاطلاع على التفاصيل واختيار الرعاية المناسبة في الوقت الذي تحتاجه
+            </p>
         </div>
-      )}
-
-      <hr />
-
-      {/* Footer */}
-      <p>تابعنا</p>
-      <input type="email" placeholder="ادخل بريدك الإلكتروني" />
-      <button>اشتراك</button>
-
-      <p>شفاء</p>
-      <ul>
-        <li>من نحن</li>
-        <li>خدماتنا</li>
-        <li>احجز الآن</li>
-        <li>طلبات الحجز</li>
-        <li>آراء العملاء</li>
-      </ul>
-
-      <p>الدعم</p>
-      <ul>
-        <li>الشروط والأحكام</li>
-        <li>مركز المساعدة</li>
-        <li>تواصل معنا</li>
-        <li>سياسة الخصوصية</li>
-      </ul>
-
-      <p>© 2026 Shifa - جميع الحقوق محفوظة</p>
-
-      <p>
-        📞 +10123456789<br />
-        📧 demo@gmail.com<br />
-        📍 BANHA, Egypt
-      </p>
     </div>
+</div>
+
+
+
   );
 }
+
+export default App;

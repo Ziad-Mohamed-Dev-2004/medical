@@ -1,88 +1,45 @@
-.AboutUs {/* إعدادات عامة */
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    direction: rtl;
-    background-color: #f5f7fa;
+/* خلفية الصفحة */
+.app {
+  background-color: #f4f8ff;
 }
 
-/* الهيدر */
-h2 {
-    background-color: #0b3c49;
-    color: white;
-    padding: 15px;
-    margin: 0;
+
+/* اللوجو */
+.logo {
+  color: #198754;
 }
 
-/* اللينكات */
-a {
-    text-decoration: none;
-    color: #0b3c49;
-    font-weight: bold;
-    margin: 10px;
+/* الأزرار */
+.btn-outline-primary {
+  border-color: #0d6efd;
+  color: #0d6efd;
 }
 
-a:hover {
-    color: #4fa3c4;
+.btn-outline-primary:hover {
+  background-color: #0d6efd;
+  color: white;
 }
 
-/* العنوان الرئيسي */
-h1 {
-    text-align: center;
-    color: #0b3c49;
+/* الكارد */
+.main-card {
+  background: white;
+  border: 1px solid #0d6efd;
+  border-radius: 10px;
+  margin: 60px auto;
+  padding: 25px;
+  width: 60%;
 }
 
-/* النصوص */
-p {
-    text-align: center;
-    font-size: 16px;
-    padding: 0 20px;
+/* العنوان */
+.main-card h2 {
+  color: #0d6efd;
 }
 
-/* زرار */
-button {
-    background-color: #4fa3c4;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    margin: 10px;
-    cursor: pointer;
-    border-radius: 6px;
+/* الجملة */
+.main-card h5 {
+  color: #198754;
 }
-
-button:hover {
-    background-color: #0b3c49;
+.main-card p {
+  color: #000;
+  font-weight: 500;
 }
-
-/* الفورم */
-#bookingBox, #requestsBox {
-    text-align: center;
-    margin-top: 20px;
-}
-
-input {
-    padding: 10px;
-    width: 60%;
-    margin: 5px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-}
-
-/* الفوتر */
-hr {
-    margin-top: 30px;
-}
-
-ul {
-    list-style: none;
-    padding: 0;
-    text-align: center;
-}
-
-ul li {
-    margin: 5px 0;
-}
-
-footer, body > p:last-of-type {
-    text-align: center;
-}}

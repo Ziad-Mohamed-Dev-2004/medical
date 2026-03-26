@@ -1,1 +1,28 @@
-.Footer {}
+.footer {
+  background-color: #0f172a;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  padding: 30px;
+  flex-wrap: wrap;
+}
+
+.footer-section {
+  margin: 10px;
+  min-width: 200px;
+}
+
+.footer input {
+  padding: 8px;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.footer button {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background-color: #22c55e;
+  border: none;
+  color: white;
+  cursor: pointer;
+}

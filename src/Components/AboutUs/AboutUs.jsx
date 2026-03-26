@@ -1,15 +1,12 @@
 
 import 'bootstrap/dist/css/bootstrap.min.css';
-import "./AboutUs.module.css";
+import styles from "./AboutUs.module.css";
 import { useEffect } from "react";
 
 function App() {
-useEffect(() => {
-    document.body.dir = "rtl";
-  }, []);
-
   return (
-<div className="app">
+    
+<div className={styles.app} dir="rtl">
 
     <nav className="navbar navbar-expand-lg shadow-sm bg-white">
         <div className="container d-flex justify-content-between align-items-center">

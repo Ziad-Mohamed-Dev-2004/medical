@@ -27,8 +27,8 @@
   z-index: 0;
 }
 .borderCard{
-    border: var(--primary-Blue) 1px solid ;
-    box-shadow:var(--primary-Blue) 0px 0px 10px;
+    border: var(--Gray) 1px solid ;
+    box-shadow:var(--primary-Blue) 0px 0px 5px;
 
     
 }

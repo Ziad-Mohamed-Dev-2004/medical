@@ -6,70 +6,68 @@ export default function BookingRequests() {
       
       <div className='row py-5 mt-5 w-100 g-4 z-1'> 
 
-        <div className='col-3 text-center '>
-          <div className={` py-2 rounded-4 ${style.borderCard}`}>
-            <h5 className='Gray'>بيانات الطلب</h5>
-            <h3 className=''>مستشفي بنها الجامعي</h3>
-            <p className='primary-Blue'>اسم الطفل</p>
-            <p className='primary-Blue'>رقم التليفون</p>
-            <p className='primary-Blue'>الحاله</p>
-            <p className='primary-Blue'>نوع الخدمة : حضانات اطفال</p>
+        <div className='col-3  '>
+          <div className={` py-5 rounded-4 ${style.borderCard} d-flex flex-column align-items-center justify-content-center `}>
+            <h5 className='Gray fw-bold '>بيانات الطلب</h5>
+            <h3 className='mt-2 mb-3 fw-bold'>مستشفي بنها الجامعي</h3>
+            <p className='primary-Blue m-0 fw-bold'>اسم الطفل</p>
+            <p className='primary-Blue m-0 fw-bold'>رقم التليفون</p>
+            <p className='primary-Blue m-0 fw-bold'>الحاله</p>
+            <p className='primary-Blue m-0 fw-bold'>نوع الخدمة : حضانات اطفال</p>
+          </div>
+        </div>
+        <div className='col-3  '>
+          <div className={` py-5 rounded-4 ${style.borderCard} d-flex flex-column align-items-center justify-content-center `}>
+            <h5 className='Gray fw-bold '>بيانات الطلب</h5>
+            <h3 className='mt-2 mb-3 fw-bold'>مستشفي بنها الجامعي</h3>
+            <p className='primary-Blue m-0 fw-bold'>اسم الطفل</p>
+            <p className='primary-Blue m-0 fw-bold'>رقم التليفون</p>
+            <p className='primary-Blue m-0 fw-bold'>الحاله</p>
+            <p className='primary-Blue m-0 fw-bold'>نوع الخدمة : حضانات اطفال</p>
+          </div>
+        </div>
+        <div className='col-3  '>
+          <div className={` py-5 rounded-4 ${style.borderCard} d-flex flex-column align-items-center justify-content-center `}>
+            <h5 className='Gray fw-bold '>بيانات الطلب</h5>
+            <h3 className='mt-2 mb-3 fw-bold'>مستشفي بنها الجامعي</h3>
+            <p className='primary-Blue m-0 fw-bold'>اسم الطفل</p>
+            <p className='primary-Blue m-0 fw-bold'>رقم التليفون</p>
+            <p className='primary-Blue m-0 fw-bold'>الحاله</p>
+            <p className='primary-Blue m-0 fw-bold'>نوع الخدمة : حضانات اطفال</p>
+          </div>
+        </div>
+        <div className='col-3  '>
+          <div className={` py-5 rounded-4 ${style.borderCard} d-flex flex-column align-items-center justify-content-center `}>
+            <h5 className='Gray fw-bold '>بيانات الطلب</h5>
+            <h3 className='mt-2 mb-3 fw-bold'>مستشفي بنها الجامعي</h3>
+            <p className='primary-Blue m-0 fw-bold'>اسم الطفل</p>
+            <p className='primary-Blue m-0 fw-bold'>رقم التليفون</p>
+            <p className='primary-Blue m-0 fw-bold'>الحاله</p>
+            <p className='primary-Blue m-0 fw-bold'>نوع الخدمة : حضانات اطفال</p>
+          </div>
+        </div>
+        <div className='col-3  '>
+          <div className={` py-5 rounded-4 ${style.borderCard} d-flex flex-column align-items-center justify-content-center `}>
+            <h5 className='Gray fw-bold '>بيانات الطلب</h5>
+            <h3 className='mt-2 mb-3 fw-bold'>مستشفي بنها الجامعي</h3>
+            <p className='primary-Blue m-0 fw-bold'>اسم الطفل</p>
+            <p className='primary-Blue m-0 fw-bold'>رقم التليفون</p>
+            <p className='primary-Blue m-0 fw-bold'>الحاله</p>
+            <p className='primary-Blue m-0 fw-bold'>نوع الخدمة : حضانات اطفال</p>
+          </div>
+        </div>
+        <div className='col-3  '>
+          <div className={` py-5 rounded-4 ${style.borderCard} d-flex flex-column align-items-center justify-content-center `}>
+            <h5 className='Gray fw-bold '>بيانات الطلب</h5>
+            <h3 className='mt-2 mb-3 fw-bold'>مستشفي بنها الجامعي</h3>
+            <p className='primary-Blue m-0 fw-bold'>اسم الطفل</p>
+            <p className='primary-Blue m-0 fw-bold'>رقم التليفون</p>
+            <p className='primary-Blue m-0 fw-bold'>الحاله</p>
+            <p className='primary-Blue m-0 fw-bold'>نوع الخدمة : حضانات اطفال</p>
           </div>
         </div>
 
-        <div className="col-3 text-center">
-          <div className={` py-2 rounded-4 ${style.borderCard}`}>
-            <h5 className='Gray'>بيانات الطلب</h5>
-            <h3 className=''>مستشفي بنها الجامعي</h3>
-            <p className='primary-Blue'>اسم الطفل</p>
-            <p className='primary-Blue'>رقم التليفون</p>
-            <p className='primary-Blue'>الحاله</p>
-            <p className='primary-Blue'>نوع الخدمة : حضانات اطفال</p>
-          </div>
-        </div>
-
-        <div className="col-3 text-center">
-          <div className={` py-2 rounded-4 ${style.borderCard}`}>
-            <h5 className='Gray'>بيانات الطلب</h5>
-            <h3 className=''>مستشفي بنها الجامعي</h3>
-            <p className='primary-Blue'>اسم الطفل</p>
-            <p className='primary-Blue'>رقم التليفون</p>
-            <p className='primary-Blue'>الحاله</p>
-            <p className='primary-Blue'>نوع الخدمة : حضانات اطفال</p>
-          </div>
-        </div>
-
-        <div className="col-3 text-center">
-          <div className={` py-2 rounded-4 ${style.borderCard}`}>
-            <h5 className='Gray'>بيانات الطلب</h5>
-            <h3 className=''>مستشفي بنها الجامعي</h3>
-            <p className='primary-Blue'>اسم الطفل</p>
-            <p className='primary-Blue'>رقم التليفون</p>
-            <p className='primary-Blue'>الحاله</p>
-            <p className='primary-Blue'>نوع الخدمة : حضانات اطفال</p>
-          </div>
-        </div>
-        <div className="col-3 text-center">
-          <div className={` py-2 rounded-4 ${style.borderCard}`}>
-            <h5 className='Gray'>بيانات الطلب</h5>
-            <h3 className=''>مستشفي بنها الجامعي</h3>
-            <p className='primary-Blue'>اسم الطفل</p>
-            <p className='primary-Blue'>رقم التليفون</p>
-            <p className='primary-Blue'>الحاله</p>
-            <p className='primary-Blue'>نوع الخدمة : حضانات اطفال</p>
-          </div>
-        </div>
-        <div className="col-3 text-center">
-          <div className={` py-2 rounded-4 ${style.borderCard}`}>
-            <h5 className='Gray'>بيانات الطلب</h5>
-            <h3 className=''>مستشفي بنها الجامعي</h3>
-            <p className='primary-Blue'>اسم الطفل</p>
-            <p className='primary-Blue'>رقم التليفون</p>
-            <p className='primary-Blue'>الحاله</p>
-            <p className='primary-Blue'>نوع الخدمة : حضانات اطفال</p>
-          </div>
-        </div>
-
+        
       </div>
     </div>
   </>

@@ -18,19 +18,19 @@ body{
 }
 
 .primary-Blue{
-    color: var(--primary-Blue);
+    color: var(--primary-Blue) !important;
 }
 .secondary-Green{
-    color: var(--secondary-Green);
+    color: var(--secondary-Green) !important;
 }
 .Dark-Blue{
-    color: var(--Dark-Blue);
+    color: var(--Dark-Blue) !important;
 }
 .Dark-Green{
-    color: var(--Dark-Green);
+    color: var(--Dark-Green) !important;
 }
 .Gray{
-    color: var(--Gray);
+    color: var(--Gray) !important;
 }
 
 .bg-primary-Blue{

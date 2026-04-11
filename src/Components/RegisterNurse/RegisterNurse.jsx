@@ -6,7 +6,7 @@ import * as Yup from "yup";
 import axios from "axios";
 
 
-export default function Register() {
+export default function RegisterNurse() {
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
   const [messageError, setmessageError] = useState("");

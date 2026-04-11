@@ -1,1 +1,121 @@
-.MedicalStaff {}
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 80px;
+}
+
+/* الهيدر */
+.headerWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 600px;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: bold;
+  color: #287CA1;
+}
+
+.avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ddd;
+}
+.card {
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 1px solid #5C7681;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  padding:15px 15px;
+
+}
+
+
+.text {
+  text-align: center;
+  color: #083345; /* أزرق غامق */
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+
+
+/* الراديو */
+.radioGroup {
+  direction: rtl;
+  text-align: right;
+  margin-bottom: 15px;
+ 
+}
+.radioGroup label {
+  display: block;
+  text-align: right;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+
+
+.radioGroup input {
+  accent-color: #70B44F;
+  transform: scale(1.2);
+  margin-left: 8px;
+}
+
+
+
+.input {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #70B44F; /* 👈 ده الأخضر */
+  padding: 10px;
+  margin-bottom: 12px;
+  text-align: right;
+  font-size: 14px;
+  background-color: rgba(255, 255, 255, 0.2); /* 👈 يفضل أبيض */
+}
+.input:focus {
+  border-color: #2c7a7b;
+  box-shadow: 0 0 0 2px rgba(44, 122, 123, 0.2);
+  outline: none;
+}
+.button {
+  background-color: #287CA1;
+  color: #142406;
+  border-radius: 12px;
+  padding: 8px 20px;  /* 👈 صغرناه */
+  font-size: 14px;
+  border: none;
+  display: block;
+  margin: 15px auto;
+  width: auto;        /* 👈 بدل ما يبقى full width */
+  display: inline-block;
+}
+
+
+.textarea {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #70B44F;
+  padding: 10px;
+  margin-bottom: 12px;
+  text-align: right;
+  font-size: 14px;
+  background-color: rgba(255, 255, 255, 0.2); /* 👈 يفضل أبيض */
+  height: 80px;   /* 👈 ده اللي مخليه أكبر */
+  resize: none;    /* 👈 يمنع تصغيره */
+}
+
+.textarea:focus {
+  border-color: #2c7a7b;
+  box-shadow: 0 0 0 2px rgba(44, 122, 123, 0.2);
+  outline: none;
+}

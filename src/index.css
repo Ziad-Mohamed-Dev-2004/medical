@@ -1,10 +1,14 @@
 body{
     margin: 0;
     padding: 0;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 *{
     box-sizing: border-box;
+}
+input[type="tel"] {
+  direction: rtl;
+  text-align: right;
 }
 
 :root{

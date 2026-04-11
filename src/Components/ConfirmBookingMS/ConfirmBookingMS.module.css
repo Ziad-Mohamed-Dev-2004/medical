@@ -1,1 +1,146 @@
-.ConfirmBookingMS {}
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-family: "Cairo", sans-serif;
+  background: #fafafa;
+  overflow: hidden;
+}
+
+/* الخلفية في النص */
+.page::before {
+  content: "";
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 900px;
+  height: 600px;
+
+  background: url('../../assets/bgAll.png') no-repeat center;
+  background-size: contain;
+
+  opacity: 0.09;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* header */
+.header {
+  position: absolute;
+  top: 120px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 2;
+  color: #287CA1;
+}
+.logoContainer {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* مسافة بين الصورة والكلمة */
+  
+}
+
+.logo {
+  width: 70px;
+  height: 70px; 
+  border-radius: 50%; 
+  border: 3px solid #79B740; 
+  object-fit:contain; 
+}
+
+
+
+.card {
+  position: relative;
+  z-index: 2;
+  
+  width:600px;
+  height: 540px;
+  background: hwb(0 100% 0% 0.8);
+  border-radius: 18px;
+  padding: 60px 25px;
+  text-align: center;
+ 
+  border: 1px solid rgba(92, 118, 129, 0.5);
+  box-shadow: 0 12px 30px rgba(92, 118, 129, 0.2);
+}
+
+.title {
+  font-size: 1.5rem;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 1.9rem;
+  font-weight: bold;
+  color: #083345;
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+
+.info {
+   font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  
+  text-align:center;
+  font-size: 24px;
+  /* line-height: 25px; */
+  color:#2D7FA3;
+  
+  
+}
+
+.info div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 6px;
+}
+
+
+
+/* success */
+.successBox {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.icon {
+  width: 55px;
+  height: 55px;
+  background: #70B44F;
+  color: #142406;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+  margin: auto;
+  margin-bottom: 10px;
+}
+
+.successBox p {
+  font-size: 1.7rem;
+  color: #287CA1;
+  font-weight: bold;
+}
+
+/* responsive */
+@media (max-width: 600px) {
+  .card {
+    padding: 20px;
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+  }
+}

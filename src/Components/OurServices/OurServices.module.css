@@ -1,65 +1,44 @@
-
-/* OurServices.module.css */
-
-/* الصفحة الرئيسية */
 .app {
-  background-color: #f8f9fa; /* خلفية الصفحة فاتحة */
-  font-family: "Tajawal", sans-serif; /* خط عربي نظيف */
+  background-color: #F4F8F6;
   min-height: 100vh;
-  padding-bottom: 50px;
+  padding:40px 0;
+  
 }
 
-/* الكارد */
 .card {
-  background-color: #ffffff; /* خلفية بيضاء للكارد */
-  border: 1px solid #cce5cc; /* حدود خفيفة خضراء */
-  border-radius: 12px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.05); /* ظل خفيف */
+ background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  padding:40px 25px;
+  border: 2px solid #D6EFD8;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  position: relative;
+}
+  
+
+
+.card * {
+  position: relative;
+  z-index:1;  /* يبقوا فوق الخلفية */
 }
 
-/* عنوان الكارد */
-.cardTitle {
-  color: #31708f; /* لون أزرق غامق متناسق */
-  font-size: 1.5rem;
+
+.heading-blue {
+  
+  color:#287CA1 ;
+ 
+  font-weight: 700;
+  font-size: 26px;
 }
 
-/* الفقرة تحت العنوان */
-.cardText {
-  color: #6c757d; /* رمادي هادئ */
-  font-size: 1rem;
+.text-green {
+  color: #70B44F;
+  font-weight: 800;
+  line-height: 1.8;
 }
 
-/* قائمة الخدمات */
-.cardListItem {
-  color: #31708f; /* نفس لون العنوان */
-  font-weight: 500;
-  font-size: 1rem;
-  line-height: 1.6;
+.card ul li {
+  font-size: 15px;
+  margin-bottom: 8px;
+  color: #142406;
 }
-
-/* الفقرة الأخيرة */
-.cardFooter {
-  color: #3c763d; /* لون أخضر للتأكيد */
-  font-weight: 600;
-  font-size: 1rem;
-}
-
-/* Navbar */
-.navbar {
-  background-color: #ffffff;
-}
-
-.navLink {
-  color: #31708f;
-  font-weight: 500;
-}
-
-.navLinkHover:hover {
-  color: #23527c;
-}
-
-.navbarBrand {
-  color: #3c763d;
-  font-size: 1.4rem;
-}
-

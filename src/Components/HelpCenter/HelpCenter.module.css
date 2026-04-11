@@ -1,1 +1,135 @@
-.HelpCenter {}
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  font-family: "Cairo", sans-serif;
+  padding: 20px;
+  background: #f0f0f0;
+}
+
+.faqBox {
+  position: relative;
+  width: 100%;
+  max-width: 850px;
+  padding: 30px 20px;
+  text-align: center;
+  border: 1px solid #70B44F;
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+  margin-top: 50px;
+
+  overflow: hidden; 
+}
+
+
+.faqBox::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('../../assets/bgAll.png');
+  background-size: 700px;   
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.1;            
+  z-index: 0;
+}
+
+
+.faqBox * {
+  position: relative;
+  z-index: 1;
+}
+.headerText h1,
+.headerText h2 {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.helpCenter {
+  color:#287CA1; 
+  font-size: 2.2rem;
+  font-weight: bold;
+}
+
+.faqTitle {
+  color: #70B44F; 
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.faqBox ul {
+  list-style-position: inside;
+  padding-left: 0;
+  margin-top: 25px;
+  text-align: right; 
+}
+
+.faqBox ul li {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+.faqBox ul li::marker {
+  color: #2D7FA3; 
+  font-size: 1.2rem; 
+}
+.question {
+  color: #2D7FA3; 
+}
+
+@media (max-width: 992px) {
+  .faqBox {
+    padding: 35px 25px;
+  }
+
+  .helpCenter {
+    font-size: 2rem;
+  }
+
+  .faqTitle {
+    font-size: 1.6rem;
+  }
+
+  .faqBox ul li {
+    font-size: 1.15rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .faqBox {
+    padding: 25px 20px;
+  }
+
+  .helpCenter {
+    font-size: 1.8rem;
+  }
+
+  .faqTitle {
+    font-size: 1.4rem;
+  }
+
+  .faqBox ul li {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .faqBox {
+    padding: 20px 15px;
+  }
+
+  .helpCenter {
+    font-size: 1.6rem;
+  }
+
+  .faqTitle {
+    font-size: 1.2rem;
+  }
+
+  .faqBox ul li {
+    font-size: 1rem;
+  }
+}

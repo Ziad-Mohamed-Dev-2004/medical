@@ -2,43 +2,41 @@
 .app {
   background-color: #f4f8ff;
 }
-
-/* اللوجو */
-.logo {
-  color: #198754;
-}
-
-/* الأزرار */
-.btn-outline-primary {
-  border-color: #0d6efd;
-  color: #0d6efd;
-}
-
-.btn-outline-primary:hover {
-  background-color: #0d6efd;
-  color: white;
+.card {
+ background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  padding: 20px 25px;
+  border: 2px solid #D6EFD8;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  position: relative;
+  
+}.card * {
+  position: relative;
+  z-index:1;  /* يبقوا فوق الخلفية */
 }
 
 /* الكارد */
 .main-card {
   background: white;
-  border: 1px solid #0d6efd;
+  border: 1px solid  #2C7DA0;
   border-radius: 10px;
   margin: 60px auto;
-  padding: 25px;
-  width: 60%;
+  padding: 10px 15px;
+  
 }
 
-/* العنوان */
-.main-card h2 {
-  color: #0d6efd;
+.heading-blue {
+  
+  color:#287CA1 ;
 }
 
-/* الجملة */
-.main-card h5 {
-  color: #198754;
+
+.text-green {
+  color: #70B44F;
 }
+
 .main-card p {
-  color: #000;
+  color: #142406;
   font-weight: 500;
 }

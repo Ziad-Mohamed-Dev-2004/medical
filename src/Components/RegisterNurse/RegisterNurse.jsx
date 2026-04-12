@@ -129,7 +129,7 @@ export default function RegisterNurse() {
                       onBlur={formik.handleBlur}
                       className="form-check-input me-2"
                     />
-                    <label>أنثى</label>
+                    <label className="me-3">أنثى</label>
                   </div>
                 </div>
 

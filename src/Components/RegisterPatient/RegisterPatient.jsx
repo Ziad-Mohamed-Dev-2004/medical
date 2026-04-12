@@ -51,7 +51,7 @@ export default function RegisterPatient() {
       .required("الرقم السري مطلوب")
       .matches(
         /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
-        "كلمة المرور لازم تحتوي على حرف كبير وصغير ورقم ورمز خاص",
+        "كلمة المرور لازم تحتوي على حرف كبير وصغير ورقم ورمز خاص، ولا تقل عن 8 حروف ",
       ),
 
     confirmPassword: Yup.string()
@@ -98,10 +98,7 @@ export default function RegisterPatient() {
               <h1 className="mb-4 primary-Blue"> انشاء حساب مريض</h1>
 
               <form onSubmit={formik.handleSubmit}>
-                {/* routing */}
-
-
-
+                
                 {/* gender */}
 
                 <div className="d-inline-flex justify-content-around w-75 mb-3">

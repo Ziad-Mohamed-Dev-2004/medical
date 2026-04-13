@@ -8,7 +8,7 @@ export default function Sec5StatisticsHome() {
 
    {/* section5 Our statistics */}
 
-   <div className={`w-100 p-5 ${style.Sec5StatisticsHome} `} >
+   <div className={`w-100 p-5 ${style.Sec5StatisticsHome} bg-white  `} >
    <div className="d-flex flex-column align-items-center justify-content-center p-3">
     <h1 className=' position-relative z-1 Dark-Blue'>معًا نحو رعاية أفضل</h1>
     <p className=' position-relative z-1 fs-5 Dark-Blue'>إحصائياتنا</p>

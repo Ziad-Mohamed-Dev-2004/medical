@@ -10,16 +10,16 @@ import Sec5StatisticsHome from '../Sec5StatisticsHome/Sec5StatisticsHome'
 export default function BookNow() {
   return  <>
   
-     <div className='pt-5' >
+     <div className='pt-5 bg-white ' >
    
   {/* section3 our services */}
 
-  <div className="pb-5 pt-4 mt-5">
+  <div className=" pt-4 mt-5">
     <div className="text-center mb-5 mt-5">
       <h2 className="Dark-Green fw-bold " style={{fontSize:35}}> احجز الان</h2>
       <p className="Gray fs-5">اللهم دوام الصحة والعافية لك ولمن تحب</p>
     </div>
-    <div className="row justify-content-center align-items-top gx-5 p-5  ">
+    <div className="row justify-content-center align-items-top gx-5  pt-4  mx-0">
       
       <div className="col-3 mx-5 row service rounded-3 h-25 p-3">
         <Link to='/Incubators' className='text-decoration-none'>

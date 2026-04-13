@@ -8,7 +8,7 @@ export default function Sec3OurServicesHome() {
   return <>
     {/* section3 our services */}
 
-  <div className="pb-5 pt-4 mt-5">
+  <div className="pb-5 pt-4 m-5 rounded-5 bg-white border-Green ">
     <div className="text-center mb-5 ">
       <h2 className="Dark-Green fw-bold " style={{fontSize:35}}>خدماتنا</h2>
       <p className="Gray fs-5">نقدم مجموعة متنوعة من الخدمات الطبية لتقديم أفضل رعاية صحية</p>

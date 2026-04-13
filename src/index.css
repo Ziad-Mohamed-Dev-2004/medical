@@ -1,7 +1,11 @@
 body{
     margin: 0;
     padding: 0;
+    background-color: #EFF2F3;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-sizing: border-box;
+    overflow-x: hidden;
+
 }
 *{
     box-sizing: border-box;
@@ -137,4 +141,19 @@ input:focus{
 }
 .border-Green{
     border: var(--secondary-Green) 2px solid;
+}
+.text-stroke-primary-Blue {
+  color: white;
+  -webkit-text-stroke: 1px var(--primary-Blue);
+}
+
+.text-stroke-white {
+  color: var(--primary-Blue);
+  -webkit-text-stroke: 2px #fff;
+}
+.box-shadow-Blue {
+    box-shadow: var(--primary-Blue) 0px 0px 10px;
+}
+.box-shadow-Green {
+    box-shadow: var(--secondary-Green) 0px 0px 20px;
 }

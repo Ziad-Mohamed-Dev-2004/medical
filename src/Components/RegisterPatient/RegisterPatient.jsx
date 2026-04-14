@@ -110,24 +110,26 @@ export default function RegisterPatient() {
                     <input
                       type="radio"
                       name="gender"
+                      id="male"
                       value="0"
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
                       className="form-check-input me-2"
                     />
-                    <label className="me-3">ذكر</label>
+                    <label className="me-3" htmlFor="male">ذكر</label>
                   </div>
 
                   <div className="">
                     <input
                       type="radio"
                       name="gender"
+                      id="female"
                       value="1"
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
                       className="form-check-input me-2"
                     />
-                    <label className="me-3">أنثى</label>
+                    <label className="me-3" htmlFor="female">أنثى</label>
                   </div>
                 </div>
 

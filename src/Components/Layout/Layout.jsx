@@ -4,9 +4,9 @@ import Navbar from '../Navbar/Navbar'
 import Footer from '../Footer/Footer'
 
 
-export default function Layout() {
+export default function Layout({isLoggedIn}) {
   return <>
-      <Navbar/>
+      <Navbar isLoggedIn={isLoggedIn}/>
       
     <div className='' >
     <Outlet/>

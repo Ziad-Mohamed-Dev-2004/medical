@@ -32,10 +32,25 @@ import RegisterNurse from "./Components/RegisterNurse/RegisterNurse";
 import NotFound from "./Components/NotFound/NotFound";
 
 export default function App() {
+
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [token, setToken] = useState(null);
+
+  function saveUserToken() {
+    const token = localStorage.getItem("userToken");
+
+    if (token) {
+      setToken(token);
+      setIsLoggedIn(true);
+    } else {
+      setIsLoggedIn(false);
+    }
+  }
+
   let routers = createBrowserRouter([
     {
       path: "/",
-      element: <Layout />,
+      element: <Layout isLoggedIn={isLoggedIn} />,
       children: [
         { index: true, element: <Home /> },
         { path: "AboutUs", element: <AboutUs /> },
@@ -48,7 +63,7 @@ export default function App() {
             { path: "Nurse", element: <RegisterNurse /> },
           ],
         },
-        { path: "Login", element: <Login /> },
+        { path: "Login", element: <Login saveUserToken={saveUserToken} /> },
         { path: "AboutUs", element: <AboutUs /> },
         { path: "BookICU", element: <BookICU /> },
         { path: "HelpCenter", element: <HelpCenter /> },

@@ -7,7 +7,7 @@ import * as Yup from "yup";
 import axios from "axios";
 import bgicon from "../../assets/icons.png";
 
-export default function Login() {
+export default function Login({ saveUserToken }) {
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
   const [messageError, setmessageError] = useState("");
@@ -15,17 +15,22 @@ export default function Login() {
 
   async function handleLogin(values) {
     setIsLoading(true);
-    let { data } = await axios
-      .post("https://medical-nest-back-end.vercel.app/auth/login", values)
-      .catch((err) => {
-        setIsLoading(false);
-        setmessageError(
-          err?.response?.data?.error_message || "حدث خطأ غير متوقع",
-        );
-        console.log(err.response);
-      });
-    if (data.message === "Done Login") {
-      navigate("/");
+    try {
+      let { data } = await axios.post(
+        "https://medical-nest-back-end.vercel.app/auth/login",
+        values,
+      );
+      if (data.message === "Done Login") {
+        localStorage.setItem("userToken", data.data.access_token);
+        saveUserToken(); 
+        
+        navigate("/");
+      }
+    } catch (err) {
+      setmessageError(
+        err?.response?.data?.error_message || "حدث خطأ غير متوقع",
+      );
+    } finally {
       setIsLoading(false);
     }
   }

@@ -1,86 +1,198 @@
 .footer {
-  background-color: #0b3c49;
+  background-color: #083345;
   color: white;
+
+  padding: 67px 144px; /* رجعناه ثابت زي ما تحبي */
+  min-width: 1440px;
+   
+  margin: auto;
+  min-height: 328px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+    width: 100%;
+    
 }
 
-/* النصوص */
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+/* ========================= */
+/* النصوص العامة */
+/* ========================= */
+
 .footer p {
-  margin: 4px 0;
+  margin: 0;
   font-size: 14px;
   cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
 .footer p:hover {
   color: #cccccc;
 }
+
 .footer h6 {
-  font-weight: bold;
-  margin-bottom: 18px; 
-    text-align: center;/* 👈 زودنا المسافة */
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  color: #fff;
 }
+
+/* ========================= */
+/* SHIFA */
+/* ========================= */
+
+.shifa {
+  width: 86px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.shifa h6 {
+  margin: 0 0 16px 0;
+  width: 100%;
+  text-align: right;
+}
+
+.shifa .items {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.shifa p {
+  margin: 0;
+}
+
+/* ========================= */
+/* SUPPORT */
+/* ========================= */
+
+.support {
+  width: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.support .title {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.support .items {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.support p {
+  margin: 0;
+}
+
+/* ========================= */
+/* EMAIL BOX */
+/* ========================= */
+
+.emailSection {
+  width: 255px;
+}
+
+.emailTitle {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
 .emailBox {
   display: flex;
   align-items: center;
-  width: 100%;
-  max-width: 260px;   /* 👈 يخليها ضيقة */
-  border-radius: 10px;
+  width: 255px;
+  height: 40px;
+  border-radius: 8px;
   overflow: hidden;
-  background-color: #5C7681;
+  background: rgba(255, 255, 255, 0.2);
 }
 
-/* input */
 .inputEmail {
   flex: 1;
   border: none;
   outline: none;
-  padding: 6px 8px;
-  background-color: transparent;
+  padding: 0 12px;
+
+  background: transparent;
   color: white;
-  font-size: 13px;
+
+  font-size: 14px;
+  font-weight: 400;
 }
 
 .inputEmail::placeholder {
-  color: white;
-  opacity: 0.8;
+  color: #D9DBE1;
+  opacity: 1;
 }
 
-/* زر الإرسال */
 .sendBtn {
-  width: 38px;        /* 👈 أصغر عشان يبقى مرتب */
-  height: 38px;
+  width: 40px;
+  height: 40px;
+
   border: none;
-   background-color: #5C7681;
+  cursor: pointer;
+
+  background: transparent;
   color: white;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
-  cursor: pointer;
 }
 
-/* hover */
+.sendBtn i {
+  font-size: 18px;
+}
+
 .sendBtn:hover {
   background-color: #1f3b66;
 }
+
 /* ========================= */
 /* ICONS */
 /* ========================= */
 
 .icon {
-  width: 35px;
-  height: 35px;
-  background-color: #083345;
-  color: white;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+
   border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+
+  color: white;
   display: flex;
   align-items: center;
   justify-content: center;
+
+  font-size: 14px;
   margin: 0 5px;
-  cursor: pointer;
-  font-size: 16px;
   transition: 0.3s;
 }
 
 .icon:hover {
-  background-color: #1f3b66;
+  background-color: rgba(255, 255, 255, 0.4);
 }

@@ -4,17 +4,22 @@
   padding:40px 0;
   
 }
-
 .card {
- background-color: rgba(255, 255, 255, 0.9);
-  border-radius: 8px;
-  padding:40px 25px;
-  border: 2px solid #D6EFD8;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid #D6EFD8;
+  border-radius: 20px;
+
+  padding: 30px 20px;
+
+  display: flex;          
+  flex-direction: column; 
+  gap: 10px;              
+
+  min-height: 581px;      
+
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s ease;
-  position: relative;
 }
-  
+
 
 
 .card * {
@@ -24,21 +29,37 @@
 
 
 .heading-blue {
-  
-  color:#287CA1 ;
- 
+  color: #287CA1;
+  font-family: "Segoe UI";
+
+  font-weight: 600;
+  font-size: 35px;
+  line-height: 55px;
+
+  text-align: right;
+}
+.textGreen {
+  color: #70B44F;
+  font-family: "Segoe UI";
   font-weight: 700;
-  font-size: 26px;
+  font-size: 30px;
+  line-height: 55px;
+  text-align: center;
+  letter-spacing: 0;
+  margin: -15px auto 20px; /* 👈 زودنا مسافة تحت */
+  max-width: 1018px;
 }
 
-.text-green {
-  color: #70B44F;
-  font-weight: 800;
-  line-height: 1.8;
-}
 
 .card ul li {
-  font-size: 15px;
-  margin-bottom: 8px;
-  color: #142406;
+  font-family: "Segoe UI";
+  font-weight: 400;
+  font-size: 25px;
+  line-height: 55px;
+  letter-spacing: 0;
+  font-style: normal;
+
+  color: #083345;
+
+ 
 }

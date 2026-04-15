@@ -8,9 +8,9 @@ import SecBannerMobile from '../SecBannerMobile/SecBannerMobile'
 import Sec4Home from '../Sec4Home/Sec4Home'
 import Sec5StatisticsHome from '../Sec5StatisticsHome/Sec5StatisticsHome'
 
-import './Home.module.css'
+import './HomeUser.module.css'
 
-export default function Home() {
+export default function HomeUser() {
   return <>
     <SecHomeVideo/>
     <Sec1MainHome />

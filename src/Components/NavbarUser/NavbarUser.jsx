@@ -3,9 +3,9 @@ import { Link, useLocation } from 'react-router-dom'
 import logo from '../../assets/logoNav.png'
 import ProfilePhotoMale from '../../assets/ProfilePhotoMale.png'
 import ProfilePhotoFemale from '../../assets/ProfilePhotoFemale.png'
-import style from './Navbar.module.css'
+import style from './NavbarUser.module.css'
 import { useState } from 'react'
-export default function Navbar({isLoggedIn}) {
+export default function NavbarUser({isLoggedIn}) {
 
    const [userData] = useState(() => {
   return JSON.parse(localStorage.getItem("userData"));

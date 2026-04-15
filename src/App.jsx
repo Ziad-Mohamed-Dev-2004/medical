@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./App.css";
 import Layout from "./Components/Layout/Layout";
-import Home from "./Components/Home/Home";
+import HomeUser from "./Components/HomeUser/HomeUser";
 import AboutUs from "./Components/AboutUs/AboutUs";
 import BookICU from "./Components/BookICU/BookICU";
 import ProtectedRoute from "./Components/ProtectedRoute/ProtectedRoute";
@@ -52,7 +52,7 @@ export default function App() {
       path: "/",
       element: <Layout isLoggedIn={isLoggedIn} />,
       children: [
-        { index: true, element: <Home /> },
+        { index: true, element: <HomeUser /> },
         { path: "AboutUs", element: <AboutUs /> },
         {
           path: "Register",

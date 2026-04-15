@@ -82,6 +82,9 @@ export default function RegisterNurse() {
       phone: "",
       confirmPassword: "",
       address: "",
+      gender: "",
+      role: "3",
+      attachment: null,
     },
     validationSchema: validation,
 
@@ -300,7 +303,7 @@ export default function RegisterNurse() {
               </p>
 
               <p className="secondary-Green " style={{ fontSize: "13px" }}>
-                Supported formats: JPEG, PNG, GIF, MP4, PDF, PSD, AI, Word, PPT
+                Supported formats: PDF
               </p>
 
               <input

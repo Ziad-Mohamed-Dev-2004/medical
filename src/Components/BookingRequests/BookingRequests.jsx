@@ -1,15 +1,20 @@
 import React, { useState } from 'react'
 import style from './BookingRequests.module.css'
+import axios from 'axios';
 export default function BookingRequests() {
   
   const [isExistRequesting, setisExistRequesting] = useState(false);
 
+function getBookingRequests() {
 
+  let {data} = axios.get('')
+
+}
   return <>
   <div className=" bg-white ">
     <div className={` container d-flex align-items-center justify-content-center min-vh-100 ${style.BookingRequests}`} style={{paddingTop:'50px'}}>
       
-      <div className='row py-5 mt-5 w-100 g-4 z-1'> 
+      <div className='row py-5 mt-5 w-100 g-4 z-1'>
 
 
      {   isExistRequesting ? <>  <div className='col-3  '>

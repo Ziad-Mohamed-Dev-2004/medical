@@ -83,6 +83,10 @@ export default function RegisterPatient() {
       phone: "",
       confirmPassword: "",
       address: "",
+      gender: "",
+      role: "2",
+     
+
     },
     validationSchema: validation,
 

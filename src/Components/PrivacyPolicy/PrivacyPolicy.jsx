@@ -1,5 +1,5 @@
-import React from 'react';
-import styles from './PrivacyPolicy.module.css';
+import React from 'react'
+import styles from './PrivacyPolicy.module.css'; 
 
 export default function PrivacyPolicy() {
   return (
@@ -8,12 +8,11 @@ export default function PrivacyPolicy() {
         <h1 className={styles.title}>سياسة الخصوصية</h1>
         
         <p className={styles.introText} style={{ textAlign: 'center', fontWeight: 'bold' }}>
-         نحن ملتزمون بحماية خصوصية بياناتك الشخصية والطبية، ونسعى لاستخدامها فقط
-          لتحسين جودة الخدمات المقدمة لك.
-         </p>
+          نحن ملتزمون بحماية خصوصية بياناتك الشخصية والطبية، ونسعى لاستخدامها فقط لتحسين جودة الخدمات المقدمة لك.
+        </p>
 
         <hr style={{ border: '0.1px solid #eee', margin: '20px 0' }} />
-        
+
         <div className={styles.section}>
           <div className={styles.sectionTitle}><span>•</span> جمع المعلومات</div>
           <p className={styles.text}>
@@ -50,7 +49,5 @@ export default function PrivacyPolicy() {
         </div>
       </div>
     </div>
-    
-  
-  )
+  );
 }

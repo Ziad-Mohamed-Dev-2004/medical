@@ -3,8 +3,7 @@ import styles from './LegalAffairs.module.css';
 
 export default function LegalAffairs() {
   return (
-    
-  <div className={styles.container}>
+    <div className={styles.container}>
       <div className={styles.card}>
         <h1 className={styles.mainTitle}>الشؤون القانونية</h1>
         

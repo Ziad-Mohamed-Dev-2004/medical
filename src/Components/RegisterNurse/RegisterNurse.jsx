@@ -10,7 +10,8 @@ export default function RegisterNurse() {
   const [isLoading, setIsLoading] = useState(false);
   const [messageError, setmessageError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [isDragging, setIsDragging] = useState(false); // حالة السحب
+  const [isDragging, setIsDragging] = useState(false);
+  const [uploadedFiles, setUploadedFiles] = useState([]);
 
   async function handleRegister(values) {
     setIsLoading(true);
@@ -28,6 +29,45 @@ export default function RegisterNurse() {
       navigate("/Login");
       setIsLoading(false);
     }
+  }
+
+  function handleFiles(files) {
+    const newFiles = Array.from(files).map((file) => ({
+      id: Math.random().toString(36).substr(2, 9),
+      file,
+      name: file.name,
+      size: (file.size / 1024).toFixed(0) + " KB",
+      progress: 0,
+      completed: false,
+    }));
+
+    setUploadedFiles((prev) => [...prev, ...newFiles]);
+
+    newFiles.forEach((f) => {
+      let progress = 0;
+      const interval = setInterval(() => {
+        progress += 20;
+        setUploadedFiles((prev) =>
+          prev.map((item) =>
+            item.id === f.id
+              ? {
+                  ...item,
+                  progress: Math.min(progress, 100),
+                  completed: progress >= 100,
+                }
+              : item,
+          ),
+        );
+        if (progress >= 100) clearInterval(interval);
+      }, 300);
+    });
+
+    formik.setFieldValue("attachment", files[0]);
+  }
+
+  function removeFile(id) {
+    setUploadedFiles((prev) => prev.filter((f) => f.id !== id));
+    if (uploadedFiles.length <= 1) formik.setFieldValue("attachment", null);
   }
 
   let validation = Yup.object({
@@ -56,6 +96,7 @@ export default function RegisterNurse() {
     confirmPassword: Yup.string()
       .oneOf([Yup.ref("password")], "تأكيد الرقم السري غير متطابق")
       .required("تأكيد الرقم السري مطلوب"),
+
     phone: Yup.string()
       .required("رقم التليفون مطلوب")
       .matches(/^(20|2|\+2)?01[0-25]\d{8}$/, "رقم الهاتف غير صحيح"),
@@ -87,10 +128,8 @@ export default function RegisterNurse() {
       attachment: null,
     },
     validationSchema: validation,
-
     onSubmit: (values) => {
       handleRegister(values);
-      // Perform registration logic here, such as making an API call to register the user
     },
   });
 
@@ -101,10 +140,8 @@ export default function RegisterNurse() {
 
         <form onSubmit={formik.handleSubmit}>
           {/* gender */}
-
           <div className="d-inline-flex justify-content-around w-75 mb-3">
-            <label className="form-label   secondary-Green fw-bold">
-              {" "}
+            <label className="form-label secondary-Green fw-bold">
               النوع :
             </label>
             <div className="">
@@ -121,7 +158,6 @@ export default function RegisterNurse() {
                 ذكر
               </label>
             </div>
-
             <div className="">
               <input
                 type="radio"
@@ -201,7 +237,6 @@ export default function RegisterNurse() {
           )}
 
           {/* password */}
-
           <div className="position-relative">
             <input
               type={showPassword ? "text" : "password"}
@@ -212,7 +247,6 @@ export default function RegisterNurse() {
               className="form-control my-3 border-Green py-3 pe-3"
               placeholder="الرقم السري"
             />
-
             <i
               className={`fa-solid ${showPassword ? "fa-eye-slash" : "fa-eye"}`}
               onClick={() => setShowPassword(!showPassword)}
@@ -226,7 +260,6 @@ export default function RegisterNurse() {
               }}
             ></i>
           </div>
-
           {formik.errors.password && formik.touched.password && (
             <div className="alert alert-danger">{formik.errors.password}</div>
           )}
@@ -240,9 +273,8 @@ export default function RegisterNurse() {
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
               className="form-control my-3 border-Green py-3 pe-3"
-              placeholder="تأكيد الرقم السري  "
+              placeholder="تأكيد الرقم السري"
             />
-
             <i
               className={`fa-solid ${showPassword ? "fa-eye-slash" : "fa-eye"}`}
               onClick={() => setShowPassword(!showPassword)}
@@ -262,68 +294,124 @@ export default function RegisterNurse() {
             </div>
           )}
 
-          {/* attachment */}
-          <div className="mb-3">
-            <label className="form-label  my-3 primary-Blue ">
-              {" "}
-              ارفع مستندات التحقق (صورة البطاقة (الوجهين) , كارنيه النقابة ساري)
-            </label>
-            <div
-              className=" rounded-3 p-4 text-center"
-              style={{
-                borderStyle: "dashed",
-                borderWidth: "2px",
-                borderColor: "#4CAF50",
-                cursor: "pointer",
-                backgroundColor: isDragging ? "#f0fff0" : "transparent", // يتغير لون الخلفية لما تسحب
-              }}
-              onClick={() => document.getElementById("attachment").click()}
-              onDragOver={(e) => {
-                e.preventDefault(); // ضروري عشان يسمح بالـ drop
-                setIsDragging(true);
-              }}
-              onDragLeave={() => setIsDragging(false)}
-              onDrop={(e) => {
-                e.preventDefault(); // يمنع الـ browser من يفتح الملف
-                setIsDragging(false);
-                const file = e.dataTransfer.files[0]; // ياخد أول ملف تم سحبه
-                formik.setFieldValue("attachment", file);
-              }}
-            >
-              {/* Cloud Icon */}
-              <div className="mb-2">
-                <i className="fa-solid fa-cloud-arrow-up fa-3x primary-Blue"></i>
+{/* attachment */}
+<div className="mb-3">
+  <label className="form-label my-3 primary-Blue">
+    ارفع مستندات التحقق (صورة البطاقة (الوجهين) , كارنيه النقابة ساري)
+  </label>
+
+  {/* Drop Zone - يتخفي لو فيه ملفات */}
+  {uploadedFiles.length === 0 && (
+    <div
+      className="rounded-3 p-4 text-center"
+      style={{
+        borderStyle: "dashed",
+        borderWidth: "2px",
+        borderColor: "#4CAF50",
+        cursor: "pointer",
+        backgroundColor: isDragging ? "#f0fff0" : "transparent",
+      }}
+      onClick={() => document.getElementById("attachment").click()}
+      onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+      onDragLeave={() => setIsDragging(false)}
+      onDrop={(e) => {
+        e.preventDefault();
+        setIsDragging(false);
+        handleFiles(e.dataTransfer.files);
+      }}
+    >
+      <div className="mb-2">
+        <i className="fa-solid fa-cloud-arrow-up fa-3x primary-Blue"></i>
+      </div>
+      <p className="fw-bold mb-1">
+        Drag & drop files or{" "}
+        <span className="text-decoration-underline primary-Blue">Browse</span>
+      </p>
+      <p className="secondary-Green" style={{ fontSize: "13px" }}>
+        Supported formats: JPEG, PNG, GIF, MP4, PDF, PSD, AI, Word, PPT
+      </p>
+      <input
+        type="file"
+        id="attachment"
+        name="attachment"
+        multiple
+        onChange={(e) => handleFiles(e.currentTarget.files)}
+        onBlur={formik.handleBlur}
+        style={{ display: "none" }}
+      />
+    </div>
+  )}
+
+  {/* Uploaded Files List - يظهر بدل الـ drop zone */}
+  {uploadedFiles.length > 0 && (
+    <div className="d-flex flex-column gap-2">
+      {uploadedFiles.map((f) => (
+        <div
+          key={f.id}
+          className="rounded-3 p-2 px-3"
+          style={{ border: "1px solid #ddd", backgroundColor: "#fff" }}
+        >
+          <div className="d-flex align-items-center justify-content-between">
+            <div className="d-flex align-items-center gap-2">
+              <i className="fa-regular fa-file-lines fs-5 text-secondary"></i>
+              <div>
+                <p className="mb-0 fw-bold" style={{ fontSize: "16px" }}>
+                  {f.name}
+                </p>
+                <p className="mb-0 text-muted" style={{ fontSize: "14px" }}>
+                  {f.size} of 10MB &nbsp;
+                  {f.completed ? (
+                    <span className=" secondary-Green">✓ Completed</span>
+                  ) : (
+                    <span className="text-muted">Uploading...</span>
+                  )}
+                </p>
               </div>
+            </div>
+            <button
+              type="button"
+              className="btn-close"
+              style={{ fontSize: "10px" }}
+              onClick={() => removeFile(f.id)}
+            />
+          </div>
 
-              <p className="fw-bold mb-1">
-                Drag & drop files or{" "}
-                <span className="text-decoration-underline primary-Blue">
-                  Browse
-                </span>
-              </p>
-
-              <p className="secondary-Green " style={{ fontSize: "13px" }}>
-                Supported formats: PDF
-              </p>
-
-              <input
-                type="file"
-                id="attachment"
-                name="attachment"
-                onChange={(e) =>
-                  formik.setFieldValue("attachment", e.currentTarget.files[0])
-                }
-                onBlur={formik.handleBlur}
-                style={{ display: "none" }}
+          {!f.completed && (
+            <div className="progress mt-2" style={{ height: "4px" }}>
+              <div
+                className="progress-bar bg-success"
+                style={{ width: `${f.progress}%`, transition: "width 0.3s" }}
               />
             </div>
+          )}
+        </div>
+      ))}
 
-            {formik.errors.attachment && formik.touched.attachment && (
-              <div className="alert alert-danger mt-2">
-                {formik.errors.attachment}
-              </div>
-            )}
-          </div>
+      {/* زرار لو عاوز تضيف ملفات تانية */}
+      <button
+        type="button"
+        className="btn btn-Green   mt-1"
+        onClick={() => document.getElementById("attachment").click()}
+      >
+        + إضافة ملف آخر
+      </button>
+      <input
+        type="file"
+        id="attachment"
+        name="attachment"
+        multiple
+        onChange={(e) => handleFiles(e.currentTarget.files)}
+        style={{ display: "none" }}
+      />
+    </div>
+  )}
+
+  {formik.errors.attachment && formik.touched.attachment && (
+    <div className="alert alert-danger mt-2">
+      {formik.errors.attachment}
+    </div>
+  )}
+</div>
 
           {/* button */}
           {isLoading ? (

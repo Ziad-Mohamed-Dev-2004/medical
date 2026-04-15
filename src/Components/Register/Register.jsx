@@ -6,12 +6,13 @@ export default function Register() {
   const isNurse = location.pathname.includes("Nurse");
 
   return <>
-    <div
+    <div className="  "
       style={{
         backgroundImage: `url(${bgicon})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         minHeight: "200vh",
+        borderBottom: "2px solid #70B44F",
       }}
        
      

@@ -66,6 +66,7 @@ export default function Login({ saveUserToken }) {
           backgroundSize: "cover",
           backgroundPosition: "center",
           minHeight: "100vh",
+          borderBottom: "2px solid #70B44F",
         }}
       >
         <div className="container  ">

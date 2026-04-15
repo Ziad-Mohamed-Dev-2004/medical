@@ -3,6 +3,9 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./App.css";
 import Layout from "./Components/Layout/Layout";
 import HomeUser from "./Components/HomeUser/HomeUser";
+import HomeNurse from "./Components/HomeNurse/HomeNurse";
+import HomeHospital from "./Components/HomeHospital/HomeHospital";
+import HomeAdmin from "./Components/HomeAdmin/HomeAdmin";
 import AboutUs from "./Components/AboutUs/AboutUs";
 import BookICU from "./Components/BookICU/BookICU";
 import ProtectedRoute from "./Components/ProtectedRoute/ProtectedRoute";
@@ -53,7 +56,9 @@ export default function App() {
       element: <Layout isLoggedIn={isLoggedIn} />,
       children: [
         { index: true, element: <HomeUser /> },
-        { path: "AboutUs", element: <AboutUs /> },
+        { path: "HomeNurse", element: <HomeNurse /> },
+        { path: "HomeHospital", element: <HomeHospital /> },
+        { path: "HomeAdmin", element: <HomeAdmin /> },
         {
           path: "Register",
           element: <Register />,
@@ -64,6 +69,7 @@ export default function App() {
           ],
         },
         { path: "Login", element: <Login saveUserToken={saveUserToken} /> },
+        { path: "AboutUs", element: <AboutUs /> },
         { path: "AboutUs", element: <AboutUs /> },
         { path: "BookICU", element: <BookICU /> },
         { path: "HelpCenter", element: <HelpCenter /> },

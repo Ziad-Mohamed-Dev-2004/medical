@@ -1,40 +1,62 @@
-/* خلفية الصفحة */
 .app {
-  background-color: #f4f8ff;
-}
-.card {
- background-color: rgba(255, 255, 255, 0.9);
-  border-radius: 8px;
-  padding: 20px 25px;
-  border: 2px solid #D6EFD8;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s ease;
-  position: relative;
-  
-}.card * {
-  position: relative;
-  z-index:1;  /* يبقوا فوق الخلفية */
+  background-color: white;
 }
 
-/* الكارد */
+/* الكارد الأساسي */
+.card {
+  width: 1058px;
+  height: 341px;
+
+  padding: 30px 20px;
+
+  border: 1px solid #D6EFD8;
+  border-radius: 20px;
+
+  background-color: rgba(255, 255, 255, 0.9);
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  position: relative;
+
+  margin: 120px auto 80px auto;
+}
+
+/* كل العناصر فوق الخلفية */
+.card * {
+  position: relative;
+  z-index: 1;
+}
+
+/* optional لو عندك main-card */
 .main-card {
   background: white;
-  border: 1px solid  #2C7DA0;
+  border: 1px solid #2C7DA0;
   border-radius: 10px;
-  margin: 60px auto;
-  padding: 10px 15px;
-  
+  margin: 25px 0;
+  padding: 10px;
 }
 
 .heading-blue {
   
   color:#287CA1 ;
 }
-
-
 .text-green {
   color: #70B44F;
+
+  font-family: "Segoe UI";
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 55px;
+
+  text-align: center;
 }
+
+
+
 
 .main-card p {
   color: #142406;

@@ -1,3 +1,4 @@
+
 body{
     margin: 0;
     padding: 0;
@@ -37,8 +38,14 @@ input[type="tel"] {
 .Dark-Green{
     color: var(--Dark-Green) !important;
 }
+.Dark-Green-half{
+    color: color-mix(in srgb, var(--Dark-Green) 50%, transparent) !important;
+}
 .Gray{
     color: var(--Gray) !important;
+}
+.Gray-50{
+    color: color-mix(in srgb, var(--Dark-Green) 50%, transparent) !important;
 }
 
 .bg-primary-Blue{
@@ -53,6 +60,9 @@ input[type="tel"] {
 }
 .bg-Dark-Green{
     background-color: var(--Dark-Green);
+}
+.bg-Dark-Green-half{
+    background-color:  color-mix(in srgb, var(--Dark-Green) 28%, transparent) !important;
 }
 .bg-Gray{
     background-color: var(--Gray);
@@ -87,6 +97,35 @@ input[type="tel"] {
     border-color: var(--secondary-Green);
     background-color: var(--secondary-Green); 
     box-shadow: var(--secondary-Green) 0px 0px 10px;
+}
+.btn-Blue-card{
+    background-color: var(--primary-Blue);
+    color: white;
+    transition: all 0.3s ease;
+}
+.btn-Blue-card:hover{
+    color: #fff;
+    border-color: var(--secondary-Green);
+    background-color: var(--secondary-Green); 
+    box-shadow: var(--secondary-Green) 0px 0px 10px;
+}
+.card> .link{
+    transition: all 0.4s ease;
+    transform: translateY(60px);
+
+}
+.card:hover > .link{
+    transform: translateY(0px);
+}
+.borderCard{
+    border: var(--Gray) 0px solid ;
+    box-shadow:var(--primary-Blue) 0px 0px 10px; 
+    transition: all 0.4s ease;
+}
+
+.card.borderCard:hover{
+    border: var(--secondary-Green) 0px solid;
+    box-shadow: var(--secondary-Green) 0px 0px 30px;
 }
 .btn-Green{
     background-color: var(--secondary-Green);
@@ -154,6 +193,81 @@ input:focus{
 .box-shadow-Blue {
     box-shadow: var(--primary-Blue) 0px 0px 10px;
 }
+.box-shadow-Blue-small {
+    box-shadow: var(--primary-Blue) 0px 0px 6px 0px;
+}
 .box-shadow-Green {
     box-shadow: var(--secondary-Green) 0px 0px 20px;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 30px;
+  border-radius: 25px;
+  width: 600px;
+  position: relative;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  animation: scaleIn 0.3s ease;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  left: 15px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.box {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 15px;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+
+
+
+.bgAll {
+ background-image:url('./assets/bgAll.png') ;
+
+ background-position:center ;
+ background-size: 70%;
+ background-repeat: no-repeat;
+ position: relative;
+    
+}
+.bgAll::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.9); 
+  z-index: 0;
 }

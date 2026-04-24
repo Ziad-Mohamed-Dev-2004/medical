@@ -2,10 +2,18 @@ import React, { useState ,useEffect } from 'react'
 import style from './MyAccount.module.css'
 import profileimg from '../../assets/profileimg.png'
 import axios from 'axios'
+import { useNavigate } from 'react-router-dom'
 export default function MyAccount() {
 
+const navigate = useNavigate();
 const [TokenAccses, setTokenAccses] = useState(localStorage.getItem("userToken") );
 const [userData, setUserData] = useState(null);
+  function handleLogout() {
+  
+    localStorage.removeItem("userToken");
+    
+    navigate("/login");
+  }
  async function getUserData() {
 
      try {
@@ -38,6 +46,9 @@ const [userData, setUserData] = useState(null);
               <img src={profileimg} className=' rounded-circle img-fluid ' alt=""style={{width:'150px', height:'150px'}}/>
               <h3 className='primary-Blue'>{userData?.username}</h3>
               <h3 className='Gray'>{userData?.address}</h3>
+                  <button onClick={handleLogout} className="btn btn-danger">
+                        Logout
+                     </button>
              </div>
              <div className="col-7  p-3 ">
 

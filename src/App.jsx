@@ -6,12 +6,15 @@ import HomeUser from "./Components/HomeUser/HomeUser";
 import HomeNurse from "./Components/HomeNurse/HomeNurse";
 import HomeHospital from "./Components/HomeHospital/HomeHospital";
 import HomeAdmin from "./Components/HomeAdmin/HomeAdmin";
+import MyAccount from "./Components/MyAccount/MyAccount";
+import MyAccountNurse from "./Components/MyAccountNurse/MyAccountNurse";
+import MyAccountHospital from "./Components/MyAccountHospital/MyAccountHospital";
+import MyAccountAdmin from "./Components/MyAccountAdmin/MyAccountAdmin";
 import AboutUs from "./Components/AboutUs/AboutUs";
 import BookICU from "./Components/BookICU/BookICU";
 import ProtectedRoute from "./Components/ProtectedRoute/ProtectedRoute";
 import HelpCenter from "./Components/HelpCenter/HelpCenter";
 import LegalAffairs from "./Components/LegalAffairs/LegalAffairs";
-import MyAccount from "./Components/MyAccount/MyAccount";
 import BookingRequests from "./Components/BookingRequests/BookingRequests";
 import BookNow from "./Components/BookNow/BookNow";
 import MedicalStaff from "./Components/MedicalStaff/MedicalStaff";
@@ -70,11 +73,13 @@ export default function App() {
         },
         { path: "Login", element: <Login saveUserToken={saveUserToken} /> },
         { path: "AboutUs", element: <AboutUs /> },
-        { path: "AboutUs", element: <AboutUs /> },
         { path: "BookICU", element: <BookICU /> },
         { path: "HelpCenter", element: <HelpCenter /> },
         { path: "LegalAffairs", element: <LegalAffairs /> },
         { path: "MyAccount", element: <MyAccount /> },
+        { path: "MyAccountNurse", element: <MyAccountNurse /> },
+        { path: "MyAccountHospital", element: <MyAccountHospital /> },
+        { path: "MyAccountAdmin", element: <MyAccountAdmin /> },
         { path: "BookingRequests", element: <BookingRequests /> },
         { path: "BookNow", element: <BookNow /> },
         { path: "MedicalStaff", element: <MedicalStaff /> },

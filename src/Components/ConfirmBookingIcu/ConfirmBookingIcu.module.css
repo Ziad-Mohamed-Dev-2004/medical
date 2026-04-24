@@ -1,1 +1,6 @@
-.ConfirmBookingIcu {}
+.borderCard{
+    border: var(--Gray) 1px solid ;
+    box-shadow:var(--primary-Blue) 0px 0px 5px;
+
+    
+}

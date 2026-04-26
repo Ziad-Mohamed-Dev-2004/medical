@@ -13,23 +13,41 @@ export default function RegisterNurse() {
   const [isDragging, setIsDragging] = useState(false);
   const [uploadedFiles, setUploadedFiles] = useState([]);
 
-  async function handleRegister(values) {
-    setIsLoading(true);
-    let { data } = await axios
-      .post("https://medical-nest-back-end.vercel.app/auth/signup", values)
-      .catch((err) => {
-        setIsLoading(false);
-        setmessageError(
-          err?.response?.data?.extra?.errors[0]?.details[0]?.message ||
-            "حدث خطأ غير متوقع",
-        );
-        console.log(err.response);
-      });
+async function handleRegister(values) {
+  setIsLoading(true);
+  try {
+    const formData = new FormData();
+    formData.append("username", values.username);
+    formData.append("email", values.email);
+    formData.append("password", values.password);
+    formData.append("confirmPassword", values.confirmPassword);
+    formData.append("phone", values.phone);
+    formData.append("address", values.address);
+    formData.append("gender", values.gender);
+    formData.append("role", values.role);
+    if (values.attachment) {
+      formData.append("document", values.attachment);
+    }
+
+    let { data } = await axios.post(
+      "https://medical-nest-back-end.vercel.app/auth/signup",
+      formData,
+      { headers: { "Content-Type": "multipart/form-data" } }
+    );
+
     if (data.message === "User created successfully") {
       navigate("/Login");
-      setIsLoading(false);
     }
+  } catch (err) {
+    setmessageError(
+      err?.response?.data?.error_message ||
+      err?.response?.data?.extra?.errors?.[0]?.details?.[0]?.message ||
+      "حدث خطأ غير متوقع"
+    );
+  } finally {
+    setIsLoading(false);
   }
+}
 
   function handleFiles(files) {
     const newFiles = Array.from(files).map((file) => ({

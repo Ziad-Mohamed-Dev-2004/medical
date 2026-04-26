@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useContext } from "react";
+import { ContextAuthontaction } from "../ContextAPI/ContextAuthontaction";
 import "./Login.module.css";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -7,11 +8,13 @@ import * as Yup from "yup";
 import axios from "axios";
 import bgicon from "../../assets/icons.png";
 
-export default function Login({ saveUserToken }) {
+export default function Login() {
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
   const [messageError, setmessageError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+
+const {setToken ,setUserData, setRole}= useContext(ContextAuthontaction);
 
   async function handleLogin(values) {
     setIsLoading(true);
@@ -21,9 +24,16 @@ export default function Login({ saveUserToken }) {
         values,
       );
       if (data.message === "Done Login") {
-        localStorage.setItem("userToken", data.data.access_token);
-        saveUserToken(); 
         
+        setToken(data.data.access_token);
+        localStorage.setItem('token',data.data.access_token)
+        const userData = await axios.get(
+        "https://medical-nest-back-end.vercel.app/user/profile",
+        { headers: { Authorization: `Bearer ${data.data.access_token}` } } 
+       );
+       
+       setUserData(userData.data.data.account);
+       setRole(userData.data.data.account.role);
         navigate("/");
       }
     } catch (err) {

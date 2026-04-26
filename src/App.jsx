@@ -37,26 +37,18 @@ import RegisterPatient from "./Components/RegisterPatient/RegisterPatient";
 import RegisterNurse from "./Components/RegisterNurse/RegisterNurse";
 import NotFound from "./Components/NotFound/NotFound";
 
+import ContextUserProvider from "./Components/ContextAPI/ContextUser.jsx";
+import ContextAdminProvider from "./Components/ContextAPI/ContextAdmin.jsx";
+import ContextNurseProvider from "./Components/ContextAPI/ContextNurse.jsx";
+import ContextHospitalProvider from "./Components/ContextAPI/ContextHospital.jsx";
+import ContextAuthontactionProvider from "./Components/ContextAPI/ContextAuthontaction.jsx";
 export default function App() {
 
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [token, setToken] = useState(null);
-
-  function saveUserToken() {
-    const token = localStorage.getItem("userToken");
-
-    if (token) {
-      setToken(token);
-      setIsLoggedIn(true);
-    } else {
-      setIsLoggedIn(false);
-    }
-  }
 
   let routers = createBrowserRouter([
     {
       path: "/",
-      element: <Layout isLoggedIn={isLoggedIn} />,
+      element: <Layout/>,
       children: [
         { index: true, element: <HomeUser /> },
         { path: "HomeNurse", element: <HomeNurse /> },
@@ -71,7 +63,7 @@ export default function App() {
             { path: "Nurse", element: <RegisterNurse /> },
           ],
         },
-        { path: "Login", element: <Login saveUserToken={saveUserToken} /> },
+        { path: "Login", element: <Login  /> },
         { path: "AboutUs", element: <AboutUs /> },
         { path: "BookICU", element: <BookICU /> },
         { path: "HelpCenter", element: <HelpCenter /> },
@@ -103,7 +95,19 @@ export default function App() {
 
   return (
     <>
+       
+       <ContextAuthontactionProvider >
+       <ContextAdminProvider>
+       <ContextHospitalProvider>
+       <ContextNurseProvider>
+       <ContextUserProvider>
       <RouterProvider router={routers} />
+      </ContextUserProvider>
+       </ContextNurseProvider>
+       </ContextHospitalProvider>
+       </ContextAdminProvider>
+        </ContextAuthontactionProvider >
+       
     </>
   );
 }

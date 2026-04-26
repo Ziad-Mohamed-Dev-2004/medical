@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import logo from '../../assets/logoNav.png'
-import ProfilePhotoMale from '../../assets/ProfilePhotoMale.png'
+import ProfilePhotoNurse from '../../assets/ProfilePhotoNurse.png'
 import ProfilePhotoFemale from '../../assets/ProfilePhotoFemale.png'
 import style from './NavbarNurse.module.css'
 import { useState } from 'react'
@@ -33,23 +33,23 @@ const isBookingRequests = location.pathname === '/BookingRequests';
           <Link className={`nav-link fs-5 fw-bold Dark-Blue   ${isHome ? 'navLiMain':'navLi'} `} aria-current="page" to="/">الرئيسية</Link>
         </li> 
         <li className="nav-item mx-3">
-          <Link className={`nav-link fs-5 fw-bold Dark-Blue   ${isBookNow ? 'navLiMain':'navLi'} `} to="/BookNow">احجز الان</Link>
+          <Link className={`nav-link fs-5 fw-bold Dark-Blue   ${isBookNow ? 'navLiMain':'navLi'} `} to="/BookNow">طلبات الحجز </Link>
         </li>
         <li className="nav-item mx-2 ">
-          <Link className={`nav-link fs-5 fw-bold Dark-Blue   ${isBookingRequests ? 'navLiMain':'navLi'} `} to="/BookingRequests">طلبات الحجز</Link>
+          <Link className={`nav-link fs-5 fw-bold Dark-Blue   ${isBookingRequests ? 'navLiMain':'navLi'} `} to="/BookingRequests"> الحجوزات </Link>
         </li>
       </ul>
 
       {isLoggedIn ? (
 <ul className='d-flex align-items-center ms-5 mb-lg-0 me-auto'>
   <li className="nav-link ms-2 d-flex align-items-center" style={{ gap: "15px" }}>
-    <i className="fa-solid fa-bell fa-2x primary-Blue"></i>
-    <Link to='/MyAccount' className='text-decoration-none '>
+    
+    <Link to='/MyAccountNurse' className='text-decoration-none '>
     
       <div  className="d-flex align-items-center bg-white border-Green rounded-4 px-4">
          {/* الصورة */}
       <img 
-         src={Gender===0 ? ProfilePhotoMale : ProfilePhotoFemale}
+         src={Gender===0 ? ProfilePhotoNurse : null}
           alt="user"
           className="rounded-circle"
           style={{ width: "60px", height: "60px", objectFit: "cover" }}

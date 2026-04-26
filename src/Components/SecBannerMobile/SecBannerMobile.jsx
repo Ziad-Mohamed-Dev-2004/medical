@@ -31,8 +31,8 @@ export default function SecBannerMobile() {
           </div>
 
           <div className="row justify-content-center align-items-center mt-3 w-100 gap-3">
-            <button className="col-5 rounded-3 border-0 bg-Dark-Blue py-2 text-light fs-4 fw-bold">Get it on ios <i class="fa-brands fa-apple"></i></button>
-            <button className="col-5 rounded-3 border-0 bg-Dark-Blue py-2 text-light fs-4 fw-bold"> Get it on android <i class="fa-brands fa-google-play"></i></button>
+            <button className="col-5 rounded-3 border-0 bg-Dark-Blue py-2 text-light fs-4 fw-bold">Get it on ios <i className="fa-brands fa-apple"></i></button>
+            <button className="col-5 rounded-3 border-0 bg-Dark-Blue py-2 text-light fs-4 fw-bold"> Get it on android <i className="fa-brands fa-google-play"></i></button>
           </div>
 
         </div>

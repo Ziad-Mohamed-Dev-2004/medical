@@ -1,17 +1,18 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import logo from '../../assets/logoNav.png'
 import ProfilePhotoMale from '../../assets/ProfilePhotoMale.png'
 import ProfilePhotoFemale from '../../assets/ProfilePhotoFemale.png'
 import style from './NavbarUser.module.css'
 import { useState } from 'react'
-export default function NavbarUser({isLoggedIn}) {
+import { ContextAuthontaction } from "../ContextAPI/ContextAuthontaction";
+export default function NavbarUser() {
 
-   const [userData] = useState(() => {
-  return JSON.parse(localStorage.getItem("userData"));
-});
+const { UserData , Token } = useContext(ContextAuthontaction);
 
-const Gender = userData?.gender;
+const isLoggedIn = !!Token;
+const Gender = UserData?.gender;
+
 const location = useLocation();
 
 const isHome =location.pathname === '/' || location.pathname === '/Home'; 
@@ -43,21 +44,21 @@ const isBookingRequests = location.pathname === '/BookingRequests';
       {isLoggedIn ? (
 <ul className='d-flex align-items-center ms-5 mb-lg-0 me-auto'>
   <li className="nav-link ms-2 d-flex align-items-center" style={{ gap: "15px" }}>
-    <i className="fa-solid fa-bell fa-2x primary-Blue"></i>
+    
     <Link to='/MyAccount' className='text-decoration-none '>
     
       <div  className="d-flex align-items-center bg-white border-Green rounded-4 px-4">
          {/* الصورة */}
       <img 
-         src={Gender===0 ? ProfilePhotoMale : ProfilePhotoFemale}
+         src={Gender===0 ? ProfilePhotoMale : null}
           alt="user"
           className="rounded-circle"
           style={{ width: "60px", height: "60px", objectFit: "cover" }}
         />
         {/* النص */}
         <div className="me-3 text-end">
-          <h5 className='primary-Blue mb-1 fw-bold'> {userData?.username} </h5>
-          <h6 className='text-muted mb-0'> {userData?.address} </h6>
+          <h5 className='primary-Blue mb-1 fw-bold'> {UserData?.username} </h5>
+          <h6 className='text-muted mb-0'> {UserData?.address} </h6>
         </div>
        
 

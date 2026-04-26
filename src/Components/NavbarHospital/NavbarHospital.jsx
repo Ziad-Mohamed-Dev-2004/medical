@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import logo from '../../assets/logoNav.png'
-import ProfilePhotoMale from '../../assets/ProfilePhotoMale.png'
+import ProfilePhotoHospital from '../../assets/ProfilePhotoHospital.png'
 import ProfilePhotoFemale from '../../assets/ProfilePhotoFemale.png'
 import style from './NavbarHospital.module.css'
 import { useState } from 'react'
@@ -33,41 +33,63 @@ const [showDropdown, setShowDropdown] = useState(false);
         <li className="nav-item mx-2 ">
           <Link className={`nav-link fs-5 fw-bold Dark-Blue   ${isHome ? 'navLiMain':'navLi'} `} aria-current="page" to="/HomeHospital">الرئيسية</Link>
         </li> 
-<li 
-  className="nav-item mx-2 position-relative"
-  onMouseEnter={() => setShowDropdown(true)}
-  onMouseLeave={() => setShowDropdown(false)}
->
-  <span className={`nav-link fs-5 fw-bold Dark-Blue ${isBookingRequests ? 'navLiMain':'navLi'}`}>
-    طلبات الحجز
-  </span>
 
-  {showDropdown && (
-    <div className="dropdown-custom position-absolute bg-white shadow rounded-4 p-2 text-end">
-      <Link className="d-block p-2 text-decoration-none text-dark" to="/ChildrenNursery">
-        حضانات أطفال
-      </Link>
-      <Link className="d-block p-2 text-decoration-none text-dark" to="/CentralCare">
-        عناية مركزة
-      </Link>
-    </div>
-  )}
-</li>
+        {/* Booking Requests dropdown */}
+        <li 
+          className="nav-item mx-2 position-relative"
+          onMouseEnter={() => setShowDropdown(true)}
+          onMouseLeave={() => setShowDropdown(false)}
+        >
+          <span className={`nav-link fs-5 fw-bold Dark-Blue cursor-pointer ${isBookingRequests ? 'navLiMain':'navLi'}`} style={{cursor:'pointer'}}>
+            طلبات الحجز
+          </span>
+
+          {showDropdown && (
+            <div 
+              className="position-absolute bg-white shadow-sm text-end"
+              style={{
+                top: '100%',
+                right: '0',
+                minWidth: '160px',
+                borderRadius: '12px',
+                padding: '8px 0',
+                zIndex: 999,
+                border: '1px solid #e8e8e8',
+              }}
+            >
+              <Link 
+                className="d-block px-4 py-2 text-decoration-none fw-semibold"
+                style={{ fontSize:'15px'}}
+                to="/ChildrenNursery"
+              >
+                حضانات اطفال
+              </Link>
+              <Link 
+                className="d-block px-4 py-2 text-decoration-none text-dark fw-semibold"
+                style={{fontSize:'15px'}}
+                to="/CentralCare"
+              >
+                عناية مركزة
+              </Link>
+            </div>
+          )}
+        </li>
+
         <li className="nav-item mx-2 ">
-          <Link className={`nav-link fs-5 fw-bold Dark-Blue   ${isBookingRequests ? 'navLiMain':'navLi'} `} to="/BookingRequests">طلبات الحجز</Link>
+          <Link className={`nav-link fs-5 fw-bold Dark-Blue   ${isBookingRequests ? 'navLiMain':'navLi'} `} to="/BookingRequests"> الحجوزات </Link>
         </li>
       </ul>
 
       {isLoggedIn ? (
 <ul className='d-flex align-items-center ms-5 mb-lg-0 me-auto'>
   <li className="nav-link ms-2 d-flex align-items-center" style={{ gap: "15px" }}>
-    <i className="fa-solid fa-bell fa-2x primary-Blue"></i>
-    <Link to='/MyAccount' className='text-decoration-none '>
+    
+    <Link to='/MyAccountHospital' className='text-decoration-none '>
     
       <div  className="d-flex align-items-center bg-white border-Green rounded-4 px-4">
          {/* الصورة */}
       <img 
-         src={Gender===0 ? ProfilePhotoMale : ProfilePhotoFemale}
+         src={Gender===0 ? ProfilePhotoHospital : null}
           alt="user"
           className="rounded-circle"
           style={{ width: "60px", height: "60px", objectFit: "cover" }}

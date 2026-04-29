@@ -1,17 +1,18 @@
 import React from 'react'
+import { ContextAuthontaction } from "../ContextAPI/ContextAuthontaction";
 import { Link, useLocation } from 'react-router-dom'
 import logo from '../../assets/logoNav.png'
 import ProfilePhotoNurse from '../../assets/ProfilePhotoNurse.png'
 import ProfilePhotoFemale from '../../assets/ProfilePhotoFemale.png'
 import style from './NavbarNurse.module.css'
 import { useState } from 'react'
-export default function NavbarNurse({isLoggedIn}) {
+export default function NavbarNurse() {
 
-   const [userData] = useState(() => {
-  return JSON.parse(localStorage.getItem("userData"));
-});
+const { UserData, isLoggedIn } = useContext(ContextAuthontaction);
 
-const Gender = userData?.gender;
+console.log("Navbar render → UserData:", UserData, "| isLoggedIn:", isLoggedIn);
+
+const Gender = UserData?.gender;
 const location = useLocation();
 
 const isHome =location.pathname === '/' || location.pathname === '/Home'; 
@@ -56,8 +57,8 @@ const isBookingRequests = location.pathname === '/BookingRequests';
         />
         {/* النص */}
         <div className="me-3 text-end">
-          <h5 className='primary-Blue mb-1 fw-bold'> {userData?.username} </h5>
-          <h6 className='text-muted mb-0'> {userData?.address} </h6>
+          <h5 className='primary-Blue mb-1 fw-bold'> {UserData?.username} </h5>
+          <h6 className='text-muted mb-0'> {UserData?.address} </h6>
         </div>
        
 

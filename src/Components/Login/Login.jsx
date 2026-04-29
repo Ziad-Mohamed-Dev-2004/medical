@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect } from "react";
 import { ContextAuthontaction } from "../ContextAPI/ContextAuthontaction";
 import "./Login.module.css";
 import { useState } from "react";
@@ -14,36 +14,52 @@ export default function Login() {
   const [messageError, setmessageError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
-const {setToken ,setUserData, setRole}= useContext(ContextAuthontaction);
+const {setToken , setUserData, setRole , setisLoggedIn , UserData , isLoggedIn}= useContext(ContextAuthontaction);
 
-  async function handleLogin(values) {
-    setIsLoading(true);
-    try {
-      let { data } = await axios.post(
-        "https://medical-nest-back-end.vercel.app/auth/login",
-        values,
-      );
-      if (data.message === "Done Login") {
-        
-        setToken(data.data.access_token);
-        localStorage.setItem('token',data.data.access_token)
+async function handleLogin(values) {
+  setIsLoading(true);
+  try {
+    let { data } = await axios.post(
+      "https://medical-nest-back-end.vercel.app/auth/login",
+      values,
+    );
+    
+    if (data.message === "Done Login") {
+      const token = data.data.access_token;
+      setToken(token);
+      localStorage.setItem('token', token);
+
+      try {
         const userData = await axios.get(
-        "https://medical-nest-back-end.vercel.app/user/profile",
-        { headers: { Authorization: `Bearer ${data.data.access_token}` } } 
-       );
-       
-       setUserData(userData.data.data.account);
-       setRole(userData.data.data.account.role);
-        navigate("/");
+          "https://medical-nest-back-end.vercel.app/user/profile",
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+        
+        setUserData(userData.data.data.account);
+        localStorage.setItem('userData', JSON.stringify(userData.data.data.account ));
+        console.log("setUserData called:", userData.data.data.account);
+        setRole(userData.data.data.account.role);
+      } catch (profileErr) {
+        console.error("Profile fetch failed:", profileErr); // ← هتشوف المشكلة هنا
       }
-    } catch (err) {
-      setmessageError(
-        err?.response?.data?.error_message || "حدث خطأ غير متوقع",
-      );
-    } finally {
-      setIsLoading(false);
+
+      setisLoggedIn(true);
+      console.log("setisLoggedIn called");
+      
     }
+  } catch (err) {
+    setmessageError(err?.response?.data?.error_message || "حدث خطأ غير متوقع");
+  } finally {
+   
+    setIsLoading(false);
   }
+}
+
+useEffect(() => {
+  if (UserData && isLoggedIn) {
+    navigate("/");
+  }
+}, [UserData, isLoggedIn]);
 
   let validation = Yup.object({
     email: Yup.string()

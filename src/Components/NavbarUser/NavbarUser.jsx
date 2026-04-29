@@ -8,9 +8,11 @@ import { useState } from 'react'
 import { ContextAuthontaction } from "../ContextAPI/ContextAuthontaction";
 export default function NavbarUser() {
 
-const { UserData , Token } = useContext(ContextAuthontaction);
+const { UserData, isLoggedIn } = useContext(ContextAuthontaction);
 
-const isLoggedIn = !!Token;
+console.log("Navbar render → UserData:", UserData, "| isLoggedIn:", isLoggedIn);
+
+// const isLoggedIn = !!UserData;
 const Gender = UserData?.gender;
 
 const location = useLocation();
@@ -18,7 +20,6 @@ const location = useLocation();
 const isHome =location.pathname === '/' || location.pathname === '/Home'; 
 const isBookNow = location.pathname === '/BookNow'; 
 const isBookingRequests = location.pathname === '/BookingRequests'; 
-
 
   return <>
     
@@ -50,7 +51,7 @@ const isBookingRequests = location.pathname === '/BookingRequests';
       <div  className="d-flex align-items-center bg-white border-Green rounded-4 px-4">
          {/* الصورة */}
       <img 
-         src={Gender===0 ? ProfilePhotoMale : null}
+         src={Gender===0 ? ProfilePhotoMale : ProfilePhotoFemale}
           alt="user"
           className="rounded-circle"
           style={{ width: "60px", height: "60px", objectFit: "cover" }}

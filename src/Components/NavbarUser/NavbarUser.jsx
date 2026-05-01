@@ -10,7 +10,6 @@ export default function NavbarUser() {
 
 const { UserData, isLoggedIn } = useContext(ContextAuthontaction);
 
-console.log("Navbar render → UserData:", UserData, "| isLoggedIn:", isLoggedIn);
 
 // const isLoggedIn = !!UserData;
 const Gender = UserData?.gender;
@@ -48,7 +47,7 @@ const isBookingRequests = location.pathname === '/BookingRequests';
     
     <Link to='/MyAccount' className='text-decoration-none '>
     
-      <div  className="d-flex align-items-center bg-white border-Green rounded-4 px-4">
+      <div  className="d-flex align-items-start bg-white border-Green rounded-4 px-4 py-1 " style={{ overflow:'hidden', textOverflow: 'ellipsis', height:'65px', width:'250px' }}>
          {/* الصورة */}
       <img 
          src={Gender===0 ? ProfilePhotoMale : ProfilePhotoFemale}
@@ -57,9 +56,9 @@ const isBookingRequests = location.pathname === '/BookingRequests';
           style={{ width: "60px", height: "60px", objectFit: "cover" }}
         />
         {/* النص */}
-        <div className="me-3 text-end">
+        <div className="me-3 text-end" style={{ overflow:'hidden', textOverflow: 'ellipsis' }}>
           <h5 className='primary-Blue mb-1 fw-bold'> {UserData?.username} </h5>
-          <h6 className='text-muted mb-0'> {UserData?.address} </h6>
+          <h6 className='text-muted mb-0 '> {UserData?.address} </h6>
         </div>
        
 

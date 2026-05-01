@@ -37,14 +37,14 @@ async function handleLogin(values) {
         
         setUserData(userData.data.data.account);
         localStorage.setItem('userData', JSON.stringify(userData.data.data.account ));
-        console.log("setUserData called:", userData.data.data.account);
+       
         setRole(userData.data.data.account.role);
       } catch (profileErr) {
         console.error("Profile fetch failed:", profileErr); // ← هتشوف المشكلة هنا
       }
 
       setisLoggedIn(true);
-      console.log("setisLoggedIn called");
+      
       
     }
   } catch (err) {

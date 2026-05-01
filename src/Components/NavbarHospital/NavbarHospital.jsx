@@ -81,38 +81,38 @@ const [showDropdown, setShowDropdown] = useState(false);
         </li>
       </ul>
 
-      {isLoggedIn ? (
-<ul className='d-flex align-items-center ms-5 mb-lg-0 me-auto'>
-  <li className="nav-link ms-2 d-flex align-items-center" style={{ gap: "15px" }}>
-    
-    <Link to='/MyAccountHospital' className='text-decoration-none '>
-    
-      <div  className="d-flex align-items-center bg-white border-Green rounded-4 px-4">
-         {/* الصورة */}
-      <img 
-         src={Gender===0 ? ProfilePhotoHospital : null}
-          alt="user"
-          className="rounded-circle"
-          style={{ width: "60px", height: "60px", objectFit: "cover" }}
-        />
-        {/* النص */}
-        <div className="me-3 text-end">
-          <h5 className='primary-Blue mb-1 fw-bold'> {UserData?.username} </h5>
-          <h6 className='text-muted mb-0'> {UserData?.address} </h6>
-        </div>
-       
-
-      </div>
+            {isLoggedIn ? (
+      <ul className='d-flex align-items-center ms-5 mb-lg-0 me-auto'>
+        <li className="nav-link ms-2 d-flex align-items-center" style={{ gap: "15px" }}>
+          
+          <Link to='/MyAccount' className='text-decoration-none '>
+          
+            <div  className="d-flex align-items-start bg-white border-Green rounded-4 px-4 py-1 " style={{ overflow:'hidden', textOverflow: 'ellipsis', height:'65px', width:'250px' }}>
+               {/* الصورة */}
+            <img 
+               src={Gender===0 ? ProfilePhotoMale : ProfilePhotoFemale}
+                alt="user"
+                className="rounded-circle"
+                style={{ width: "60px", height: "60px", objectFit: "cover" }}
+              />
+              {/* النص */}
+              <div className="me-3 text-end" style={{ overflow:'hidden', textOverflow: 'ellipsis' }}>
+                <h5 className='primary-Blue mb-1 fw-bold'> {UserData?.username} </h5>
+                <h6 className='text-muted mb-0 '> {UserData?.address} </h6>
+              </div>
+             
       
-    </Link>
-  </li>
-</ul>
-      ) : (
-        <ul className='d-flex align-items-center ms-5 mb-lg-0 me-auto'>
-          <li className="nav-link ms-2"><Link to='/Login'><button className="btn btn-outline-Blue w-100 fw-bold">تسجيل الدخول</button></Link> </li>
-          <li className="nav-link"><Link to='/Register'><button className="btn btn-Blue  w-100">انشاء حساب</button></Link></li>
-        </ul>
-      )}
+            </div>
+            
+          </Link>
+        </li>
+      </ul>
+            ) : (
+              <ul className='d-flex align-items-center ms-5 mb-lg-0 me-auto'>
+                <li className="nav-link ms-2"><Link to='/Login'><button className="btn btn-outline-Blue w-100 fw-bold">تسجيل الدخول</button></Link> </li>
+                <li className="nav-link"><Link to='/Register'><button className="btn btn-Blue  w-100">انشاء حساب</button></Link></li>
+              </ul>
+            )}
 
     </div>
   </div>

@@ -1,12 +1,39 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import style from './incubators.module.css'
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { useEffect } from 'react'
 import axios from 'axios'
 import Incubator from '../../assets/Incubators.png'
+import { ContextAuthontaction } from "../ContextAPI/ContextAuthontaction";
 
 export default function Incubators() {
+
+//   const {Token}=useContext(ContextAuthontaction);
+
+//   async function getIncubators() {
+
+//   try {
+//     const Token = localStorage.getItem('token'); // أو من أي مكان بتخزنه فيه
+
+//     let { data } = await axios.get('https://medical-nest-back-end.vercel.app/services/care', {
+//       headers: { 
+//         Authorization: `Bearer ${Token}` 
+//       }
+//     });
+
+//     console.log(data);
+//   } catch (error) {
+//     console.log(error);
+//   }
+
+// }
+// console.log(Token);
+// useEffect(()=>{
+
+// getIncubators()
+
+// },[Token])
   return <>  
     <div className=" bg-white ">
       <div className={` container d-flex flex-column align-items-center justify-content-center min-vh-100 bgAll`} style={{paddingTop:'60px'}}>

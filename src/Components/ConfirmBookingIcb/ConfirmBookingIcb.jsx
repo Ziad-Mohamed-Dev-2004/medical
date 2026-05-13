@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import style from './ConfirmBookingIcb.module.css'
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
@@ -6,7 +6,11 @@ import { useEffect } from 'react'
 import axios from 'axios'
 import Incubators from '../../assets/Incubators.png'
 import { useFormik } from 'formik'
+import { ContextUser } from "../ContextAPI/ContextUser";
+
 export default function ConfirmBookingIcb() {
+    const { confirmationData } = useContext(ContextUser);
+
   return <>
         <div className='bgAll min-vh-100 d-flex flex-column align-items-center justify-content-center py-5 ' >
 
@@ -21,11 +25,11 @@ export default function ConfirmBookingIcb() {
       
           <div className={` py-5 rounded-4 ${style.borderCard} d-flex flex-column align-items-center justify-content-center gap-3 `} style={{width:'37%'}}>
             <h5 className='Gray fw-bold '>بيانات الطلب</h5>
-            <h3 className='mt-2 mb-3 fw-bold'>مستشفي بنها الجامعي</h3>
-            <p className='primary-Blue m-0 fw-bold'>اسم الطفل</p>
-            <p className='primary-Blue m-0 fw-bold'>رقم التليفون</p>
-            <p className='primary-Blue m-0 fw-bold'>الحاله</p>
-            <p className='primary-Blue m-0 fw-bold'>نوع الخدمة : حضانات اطفال</p>
+            <h3 className='mt-2 mb-3 fw-bold'>{confirmationData?.hospitalName}</h3>
+            <p className='primary-Blue m-0 fw-bold'>اسم الطفل: {confirmationData?.childName}</p>
+            <p className='primary-Blue m-0 fw-bold'>رقم التليفون: {confirmationData?.phone}</p>
+            <p className='primary-Blue m-0 fw-bold'>الحاله: {confirmationData?.condition}</p>
+            <p className='primary-Blue m-0 fw-bold'>نوع الخدمة : {confirmationData?.type}</p>
           </div>
           <div className="border border-2 rounded-circle bg-secondary-Green p-2">
           <i className="fa-solid fa-check fa-3x"></i>

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { ContextAuthontaction } from "../ContextAPI/ContextAuthontaction";
 import { Link, useLocation } from 'react-router-dom'
 import logo from '../../assets/logoNav.png'
@@ -98,7 +98,15 @@ const [showDropdown, setShowDropdown] = useState(false);
               {/* النص */}
               <div className="me-3 text-end" style={{ overflow:'hidden', textOverflow: 'ellipsis' }}>
                 <h5 className='primary-Blue mb-1 fw-bold'> {UserData?.username} </h5>
-                <h6 className='text-muted mb-0 '> {UserData?.address} </h6>
+                <h6 className='text-muted mb-0 '
+                style={{
+                 display: "-webkit-box",
+                 WebkitLineClamp: 1,
+                 WebkitBoxOrient: "vertical",
+                 overflow: "hidden",
+                 textOverflow: "ellipsis",
+                 minHeight: "20px",
+               }}> {UserData?.address} </h6>
               </div>
              
       

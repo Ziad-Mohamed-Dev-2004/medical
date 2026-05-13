@@ -14,7 +14,7 @@ export default function Login() {
   const [messageError, setmessageError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
-const {setToken , setUserData, setRole , setisLoggedIn , UserData , isLoggedIn}= useContext(ContextAuthontaction);
+const {setToken , setUserData, setRole ,Role, setisLoggedIn , UserData , isLoggedIn}= useContext(ContextAuthontaction);
 
 async function handleLogin(values) {
   setIsLoading(true);
@@ -57,7 +57,16 @@ async function handleLogin(values) {
 
 useEffect(() => {
   if (UserData && isLoggedIn) {
-    navigate("/");
+    if (Role === 0) {
+      navigate("/HomeAdmin");
+    }else if (Role === 1) {
+      navigate("/HomeHospital");
+    } else if (Role === 3) {
+      navigate("/HomeNurse");
+    } else {
+      navigate("/");
+    }
+    
   }
 }, [UserData, isLoggedIn]);
 

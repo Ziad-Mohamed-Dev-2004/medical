@@ -49,21 +49,61 @@ useEffect(() => {
     <div className='col-3' key={Request._id}>
       <div className={`py-4 px-1 rounded-4 ${style.borderCard} d-flex flex-column align-items-center justify-content-center gap-2`}>
         <h5 className='Gray fw-bold'>بيانات الطلب</h5>
-        <h3 className='  '>{Request.hospital.name}</h3>
+        <h3 className='  ' 
+           style={{
+              display: "-webkit-box",
+              WebkitLineClamp: 1,
+              WebkitBoxOrient: "vertical",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              minHeight: "24px",
+            }}>{Request.hospital.name}</h3>
 
-        <p className='primary-Blue m-0 fw-bold'>
+        <p className='primary-Blue m-0 fw-bold'
+                    style={{
+              display: "-webkit-box",
+              WebkitLineClamp: 1,
+              WebkitBoxOrient: "vertical",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              minHeight: "24px",
+            }}>
           الاسم :  {Request.reservationDetails.patientName}
         </p>
 
-        <p className='primary-Blue m-0 fw-bold'>
+        <p className='primary-Blue m-0 fw-bold'
+                    style={{
+              display: "-webkit-box",
+              WebkitLineClamp: 1,
+              WebkitBoxOrient: "vertical",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              minHeight: "24px",
+            }}>
          رقم التليفون :   {Request.reservationDetails.phone}
         </p>
 
-        <p className='primary-Blue m-0 fw-bold'>
+        <p className='primary-Blue m-0 fw-bold'
+                    style={{
+              display: "-webkit-box",
+              WebkitLineClamp: 1,
+              WebkitBoxOrient: "vertical",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              minHeight: "24px",
+            }}>
          الحالة :  {Request.status}
         </p>
 
-        <p className='primary-Blue m-0 fw-bold'>
+        <p className='primary-Blue m-0 fw-bold'
+                    style={{
+              display: "-webkit-box",
+              WebkitLineClamp: 1,
+              WebkitBoxOrient: "vertical",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              minHeight: "24px",
+            }}>
           نوع الخدمة : {Request.service.name}
         </p>
       </div>

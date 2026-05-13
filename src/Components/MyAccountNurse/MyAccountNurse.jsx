@@ -1,7 +1,9 @@
 import styles from "./MyAccountNurse.module.css";
 import logo from "../../assets/ProfilePhotoMaleNurse.png";
+import { useContext } from "react";
 
 export default function MyAccountNurse() {
+
   return (
     <div className={styles.page}>
       {/* العنوان */}

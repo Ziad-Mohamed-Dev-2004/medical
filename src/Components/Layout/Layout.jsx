@@ -8,7 +8,8 @@ import Footer from '../Footer/Footer'
 import { ContextAuthontaction } from "../ContextAPI/ContextAuthontaction";
 
 export default function Layout() {
-  const { role, UserData } = useContext(ContextAuthontaction);
+  const { Role, UserData } = useContext(ContextAuthontaction);
+console.log(Role , UserData);
 
   const navbars = {
     0: <NavbarAdmin />,
@@ -20,7 +21,7 @@ export default function Layout() {
   return <>
     {/* key هيخلي الـ Navbar يتعمل re-render لما UserData يتغير */}
     <div key={UserData?._id || 'guest'}>
-      {navbars[role] ||navbars[2]}
+      {navbars[Role] ||navbars[2]}
     </div>
     <div>
       <Outlet />

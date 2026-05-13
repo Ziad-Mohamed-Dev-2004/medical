@@ -7,12 +7,12 @@ export const ContextAuthontaction = createContext();
 export default function ContextAuthontactionProvider(props) {
 
   const [UserData, setUserData] = useState(null);
-  const [role, setRole] = useState(0);
+  const [Role, setRole] = useState(2);
   const [Token, setToken] = useState(null);
   const [icuData, setIcuData] = useState([]);
 const [isLoggedIn, setisLoggedIn] = useState(() => !!localStorage.getItem("token"));
 
-  // ✅ أهم جزء
+  
 useEffect(() => {
   const token = localStorage.getItem("token");
   const user = localStorage.getItem("userData");
@@ -50,7 +50,7 @@ useEffect(() => {
         isLoggedIn,
         setisLoggedIn,
         Logout,
-        role,
+        Role,
         setRole
       }}
     >

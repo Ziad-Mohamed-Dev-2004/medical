@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import style from './incubators.module.css'
 import { Link } from 'react-router-dom'
 import axios from 'axios'
@@ -10,7 +10,8 @@ export default function Incubators() {
 
   const { Token } = useContext(ContextAuthontaction);
   const { servicesIncubators, setServicesIncubators } = useContext(ContextUser);
-
+   
+  const [loading, setLoading] = useState(true);
   async function getIncubators() {
     try {
      
@@ -31,12 +32,24 @@ export default function Incubators() {
     } catch (error) {
       console.log(error);
     }
+    finally {
+      setLoading(false);
+    }
   }
 
   useEffect(() => {
     getIncubators()
   }, []);
 
+    if (loading) {
+    return (
+      <div className="d-flex justify-content-center min-vh-100 align-items-center">
+        <div className="spinner-border primary-Blue" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="bg-white">
       <div className={`container d-flex flex-column align-items-center justify-content-center min-vh-100 bgAll`} style={{ paddingTop: '60px' }}>

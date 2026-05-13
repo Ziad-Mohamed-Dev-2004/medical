@@ -10,7 +10,15 @@ const navigate = useNavigate();
 
 const { setUserData,UserData, Token, Logout } = useContext(ContextAuthontaction);
 
-
+    if (UserData === null) {
+    return (
+      <div className="d-flex justify-content-center min-vh-100 align-items-center">
+        <div className="spinner-border primary-Blue" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    );
+  }
   return <>
        <div className={`${style.MyAccount} min-vh-100  `} style={{paddingTop:'135px', paddingBottom:'130px'}}>
         

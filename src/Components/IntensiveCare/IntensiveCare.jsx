@@ -12,6 +12,7 @@ export default function IntensiveCare() {
 
     const {Token}=useContext(ContextAuthontaction);
     const { servicesIntensiveCare, setServicesIntensiveCare } = useContext(ContextUser);
+    const [loading, setLoading] = useState(true);
     
     async function getIntensiveCare() {
 
@@ -32,12 +33,23 @@ export default function IntensiveCare() {
   } catch (error) {
     console.log(error);
   }
-
+  finally {
+    setLoading(false);
+  }
 }
 
 useEffect(()=>{
 getIntensiveCare()
 },[])
+    if (loading) {
+    return (
+      <div className="d-flex justify-content-center min-vh-100 align-items-center">
+        <div className="spinner-border primary-Blue" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    );
+  }
  return (
   <>
     <div className="bg-white">

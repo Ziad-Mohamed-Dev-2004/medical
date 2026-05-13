@@ -16,9 +16,9 @@ export default function BookICU() {
 
   const hospital = location.state;
 
-  const { Token } = useContext(ContextAuthontaction);
+    const { Token } = useContext(ContextAuthontaction);
     const { setConfirmationData } = useContext(ContextUser);
-  
+     const [Error, setError] = useState(null)
 
   const [loading, setLoading] = useState(false);
 
@@ -50,15 +50,14 @@ export default function BookICU() {
         navigate("/ConfirmBookingIcu");
         setConfirmationData(data.data.order);
 
-      }if (data.error_message === "service is full or not found") {
-
-        navigate("/ConfirmBookingIcu");
-        setConfirmationData(data.data.order);
       }
+
 
     } catch (error) {
       console.log(error);
 
+        setError( error.response?.data?.error_message || "حدث خطأ"
+  );
       
     } finally {
       setLoading(false);
@@ -213,6 +212,10 @@ export default function BookICU() {
               {loading ? "جاري الحجز..." : "تأكيد الحجز"}
 
             </button>
+
+            <div className="text-danger">
+              {Error}
+            </div>
 
           </form>
 

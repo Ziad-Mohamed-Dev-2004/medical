@@ -16,7 +16,7 @@ export default function BookIncubator() {
 
   const { Token } = useContext(ContextAuthontaction);
   const { setConfirmationData } = useContext(ContextUser);
-
+  const [Error, setError] = useState(null)
   const [loading, setLoading] = useState(false);
 
   async function submitBooking(values) {
@@ -51,6 +51,7 @@ export default function BookIncubator() {
 
     } catch (error) {
       console.log(error);
+       setError( error.response?.data?.error_message || "حدث خطأ")
     } finally {
       setLoading(false);
     }
@@ -184,6 +185,10 @@ export default function BookIncubator() {
               {loading ? "جاري الحجز..." : "تأكيد الحجز"}
 
             </button>
+
+            <div className="text-danger">
+              {Error}
+            </div>
 
           </form>
 

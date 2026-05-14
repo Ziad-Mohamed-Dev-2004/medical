@@ -33,7 +33,9 @@ async function handleRegister(values) {
     );
 
     if (data.message === "User created successfully") {
-      navigate("/Login");
+     navigate("/ConfirmAuth", {
+  state: { email: values.email },
+});
     }
   } catch (err) {
     setmessageError(

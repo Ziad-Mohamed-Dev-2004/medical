@@ -32,10 +32,12 @@ import ConfirmBookingIcu from "./Components/ConfirmBookingIcu/ConfirmBookingIcu"
 import ConfirmBookingIcb from "./Components/ConfirmBookingIcb/ConfirmBookingIcb";
 import ConfirmBookingMS from "./Components/ConfirmBookingMS/ConfirmBookingMS";
 import Login from "./Components/Login/Login";
+import ConfirmAuth from "./Components/ConfirmAuth/ConfirmAuth";
 import Register from "./Components/Register/Register";
 import RegisterPatient from "./Components/RegisterPatient/RegisterPatient";
 import RegisterNurse from "./Components/RegisterNurse/RegisterNurse";
 import NotFound from "./Components/NotFound/NotFound";
+
 
 import ContextUserProvider from "./Components/ContextAPI/ContextUser.jsx";
 import ContextAdminProvider from "./Components/ContextAPI/ContextAdmin.jsx";
@@ -63,7 +65,8 @@ export default function App() {
             { path: "Nurse", element: <RegisterNurse /> },
           ],
         },
-        { path: "Login", element: <Login  /> },
+        { path: "Login", element: <Login/> },
+        { path: "ConfirmAuth", element: <ConfirmAuth/> },
         { path: "AboutUs", element: <AboutUs /> },
         { path: "BookICU/:id", element: <BookICU /> },
         { path: "HelpCenter", element: <HelpCenter /> },

@@ -26,10 +26,10 @@ export default function ConfirmBookingIcu() {
           <div className={` py-5 rounded-4 ${style.borderCard} d-flex flex-column align-items-center justify-content-center gap-3 `} style={{width:'37%'}}>
             <h5 className='Gray fw-bold '>بيانات الطلب</h5>
             <h3 className='mt-2 mb-3 fw-bold'>{confirmationData?.hospitalName}</h3>
-            <p className='primary-Blue m-0 fw-bold'>اسم المريض: {confirmationData?.childName}</p>
+            <p className='primary-Blue m-0 fw-bold'>اسم المريض: {confirmationData?.patientName}</p>
             <p className='primary-Blue m-0 fw-bold'>رقم التليفون: {confirmationData?.phone}</p>
             <p className='primary-Blue m-0 fw-bold'>الحاله: {confirmationData?.condition}</p>
-            <p className='primary-Blue m-0 fw-bold'>نوع الخدمة : {confirmationData?.type}</p>
+            <p className='primary-Blue m-0 fw-bold'>نوع الخدمة : {confirmationData?.careType}</p>
           </div>
           <div className="border border-2 rounded-circle bg-secondary-Green p-2">
           <i className="fa-solid fa-check fa-3x"></i>

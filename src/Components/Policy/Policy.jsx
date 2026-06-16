@@ -1,7 +1,7 @@
 import React from 'react'
-import styles from './PrivacyPolicy.module.css'; 
+import styles from './Policy.module.css'; 
 
-export default function PrivacyPolicy() {
+export default function Policy() {
   return (
     <div className={styles.container}>
       <div className={styles.card}>

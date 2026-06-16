@@ -1,0 +1,241 @@
+.page {
+  display: flex;  
+  flex-direction: column; 
+   align-items: center; 
+  padding-top: 80px; 
+    padding-bottom: 50px;
+      background-color: #ffffff;
+min-height: 100vh;
+}
+
+
+/* الهيدر */
+.headerWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 400px; 
+    width: 100%;
+    margin-top: 30px;
+ 
+   margin-bottom: 15px;
+  
+}
+.card {
+  width: 813px;
+  min-height: 392px;   /* بدل height */
+
+  border-radius: 20px;
+  border: 1px solid #5C768180;
+ 
+gap: 20px;
+
+  padding: 40px 30px 70px;
+
+  display: flex;
+  flex-direction: column;
+
+  box-sizing: border-box;
+
+  background-color: white;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+
+  direction: rtl;
+
+  transition: none;
+  outline: none;
+  margin-bottom: 30px;
+}
+.card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+      margin-top: 10px;
+}
+.title 
+{ font-family: "Segoe UI";
+  font-weight: 600; font-size: 20px; 
+  line-height: 30px; text-align: center; 
+  
+  color:rgba(92, 118, 129, 0.85);
+
+  width: 108px;
+   height: 30px;
+   display: flex;
+  align-items: center; 
+  justify-content: center; 
+  margin-top: 5px; 
+  margin: 0 auto;
+ }
+.pageTitle {
+    width: 394px;
+    height: 70px;
+
+    font-family: "Segoe UI";
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 30px;
+
+    text-align: center;
+
+    color: #2D7FA3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 45px;
+}
+
+
+.date {
+     direction: rtl;
+       text-align: left;
+  unicode-bidi: plaintext;
+    font-family: "Segoe UI";
+    font-weight: 350;
+    font-size: 12px;
+    color: #5C7681D9;
+
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+      margin-top: 10px;
+
+       text-align: center;
+  
+
+  margin-bottom: 1px;
+
+
+    display: block; /* بدل flex */
+}
+
+
+
+
+.row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    font-family: "Segoe UI";
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 35px;
+      color: #2D7FA3; 
+     
+}
+
+.label {
+    white-space: nowrap;
+}
+
+.value {
+    flex: 1;
+    color: #2D7FA3;
+
+    word-break: break-word;
+    white-space: pre-wrap;
+}
+.state {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    font-family: "Segoe UI";
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 35px;
+
+    color: #2D7FA3;
+   
+    gap: 4px;
+      margin-bottom: 16px;
+}
+
+.state .value {
+          
+    line-height: 35px; 
+    word-break: break-word;
+    white-space: pre-wrap;
+     
+   
+   
+}
+.btn {
+    width: 196px;
+    height: 80px;
+
+    background: #70B44F;
+    color: #fff;
+
+    font-family: "Segoe UI";
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 24px;
+
+    text-align: center;
+
+    border: 1px solid #5C768180;
+    border-radius: 20px;
+
+    padding: 15px;
+
+    opacity: 1;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.avatar {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  
+
+  border-radius: 50%;
+  border: 1px solid #79B740;
+
+  transition: transform 0.3s ease;
+   margin: 0 auto 45px;
+}
+
+.avatar:hover {
+  transform: scale(1.1);
+}
+.rejectBtn {
+  width: 196px;
+  height: 80px;
+
+  background: #e53935; /* 🔴 أحمر */
+  color: #fff;
+
+  font-family: "Segoe UI";
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 24px;
+
+  text-align: center;
+
+  border: 1px solid #5C768180;
+  border-radius: 20px;
+
+  padding: 15px;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

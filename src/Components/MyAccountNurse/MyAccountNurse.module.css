@@ -1,11 +1,13 @@
 .page {
   min-height: calc(100vh - 80px);
   display: flex;
-  flex-direction: column; /* 👈 مهم */
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 20px; /* مسافة بين العنوان والكارد */
+  gap: 20px;
   background: #ffffff;
+
+  padding-top: 80px; /* 👈 نزليه تحت */
 }
 /* الخلفية في النص */
 .page::before {
@@ -160,13 +162,23 @@
   /* filter: invert(48%) sepia(79%) saturate(350%) hue-rotate(90deg); */
 }
 
-/* النص */
 .text {
   display: flex;
+  align-items: center;
   gap: 6px;
   direction: rtl;
   font-size: 20px;
   font-weight: bold;
+
+  white-space: nowrap; /* 👈 يمنع النزول لسطر جديد */
+}
+
+.value {
+  color: #287CA1;
+
+  white-space: nowrap; /* 👈 مهم */
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* قبل : */
@@ -175,10 +187,7 @@
   font-weight: 600;
 }
 
-/* بعد : */
-.value {
-  color: #287CA1;
-}
+
 
 /* ريسبونسيف */
 @media (max-width: 768px) {

@@ -1,0 +1,22 @@
+.page {
+  min-height: calc(100vh - var(--navbar-offset));
+  padding-top: var(--navbar-offset);
+  padding-bottom: var(--space-2xl);
+  padding-inline: var(--space-sm);
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding-bottom: var(--space-3xl);
+    padding-inline: var(--space-md);
+  }
+}
+
+.centered {
+  display: flex;
+  align-items: center;
+}
+
+.noPadding {
+  padding-top: 0;
+}

@@ -21,7 +21,7 @@ import MedicalStaff from "./Components/MedicalStaff/MedicalStaff";
 import Testimonials from "./Components/Testimonials/Testimonials";
 import OurServices from "./Components/OurServices/OurServices";
 import ContactUs from "./Components/ContactUs/ContactUs";
-import PrivacyPolicy from "./Components/PrivacyPolicy/PrivacyPolicy";
+import Policy from "./Components/Policy/Policy";
 import TermsAndConditions from "./Components/TermsAndConditions/TermsAndConditions";
 import IntensiveCare from "./Components/IntensiveCare/IntensiveCare";
 import Incubators from "./Components/Incubators/Incubators";
@@ -37,6 +37,9 @@ import Register from "./Components/Register/Register";
 import RegisterPatient from "./Components/RegisterPatient/RegisterPatient";
 import RegisterNurse from "./Components/RegisterNurse/RegisterNurse";
 import NotFound from "./Components/NotFound/NotFound";
+import BookingStaffDetail from "./Components/BookingStaffDetail/BookingStaffDetail";
+import CentralCare from "./Components/CentralCare/CentralCare";
+import ChildrenNursery from "./Components/ChildrenNursery/ChildrenNursery";
 
 
 import ContextUserProvider from "./Components/ContextAPI/ContextUser.jsx";
@@ -81,7 +84,7 @@ export default function App() {
         { path: "Testimonials", element: <Testimonials /> },
         { path: "OurServices", element: <OurServices /> },
         { path: "ContactUs", element: <ContactUs /> },
-        { path: "PrivacyPolicy", element: <PrivacyPolicy /> },
+        { path: "PrivacyPolicy", element: <Policy /> },
         { path: "TermsAndConditions", element: <TermsAndConditions /> },
         { path: "IntensiveCare", element: <IntensiveCare /> },
         { path: "Incubators", element: <Incubators /> },
@@ -91,6 +94,9 @@ export default function App() {
         { path: "ConfirmBookingIcu", element: <ConfirmBookingIcu /> },
         { path: "ConfirmBookingIcb", element: <ConfirmBookingIcb /> },
         { path: "ConfirmBookingMS", element: <ConfirmBookingMS /> },
+        { path: "BookingStaffDetail/:id", element: <BookingStaffDetail /> },
+        { path: "CentralCare", element: <CentralCare /> },
+        { path: "ChildrenNursery", element: <ChildrenNursery /> },
         { path: "*", element: <NotFound /> },
       ],
     },

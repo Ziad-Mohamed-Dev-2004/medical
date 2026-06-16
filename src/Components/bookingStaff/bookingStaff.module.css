@@ -1,0 +1,171 @@
+.bookingPage {
+  background-image: url("../../assets/bgAll.png");
+  background-position: center;
+  background-size: 70%;
+  background-repeat: no-repeat;
+  position: relative;
+  min-height: calc(100vh - var(--navbar-offset, 80px));
+  padding-top: calc(var(--navbar-offset, 80px) + 2rem);
+  padding-bottom: 3rem;
+}
+
+.bookingPage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.9);
+  z-index: 0;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.pageTitle {
+  color: var(--Dark-Blue, #083345);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.filterBadge {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.borderCard {
+  border: 1px solid var(--Gray, #5c7681);
+  box-shadow: 0 0 5px var(--primary-Blue, #287ca1);
+  background: #fff;
+}
+
+.cardText {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 24px;
+  width: 100%;
+  text-align: center;
+}
+
+.detailsBtn {
+  min-width: 140px;
+  border-radius: 999px;
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1rem;
+}
+
+.modalCard {
+  background: #fff;
+  border-radius: 24px;
+  padding: 2rem 2.5rem;
+  width: min(560px, 100%);
+  position: relative;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  direction: rtl;
+}
+
+.modalCardLarge {
+  width: min(640px, 100%);
+}
+
+.closeBtn {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--secondary-Green, #70b44f);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modalTitle {
+  text-align: center;
+  color: var(--Gray, #5c7681);
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.fieldRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  color: var(--primary-Blue, #287ca1);
+  font-weight: 700;
+}
+
+.fieldValue {
+  text-align: left;
+  flex: 1;
+  word-break: break-word;
+}
+
+.deleteBtn {
+  min-width: 160px;
+  border-radius: 999px;
+}
+
+.confirmCard {
+  width: min(420px, 100%);
+  text-align: center;
+}
+
+.confirmActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.detailCard {
+  background: #fff;
+  border-radius: 24px;
+  border: 1px solid var(--Gray, #5c7681);
+  box-shadow: 0 0 8px rgba(40, 124, 161, 0.25);
+  padding: 2rem;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.detailActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.actionBtn {
+  min-width: 180px;
+  border-radius: 999px;
+  padding: 0.75rem 2rem;
+  font-weight: 700;
+}
+
+.timestamp {
+  text-align: center;
+  color: var(--Gray, #5c7681);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}

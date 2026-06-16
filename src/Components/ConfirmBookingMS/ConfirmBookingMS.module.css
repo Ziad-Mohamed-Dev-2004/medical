@@ -3,7 +3,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+
+  padding-top: 120px; /* 👈 ينزل المحتوى تحت الناف */
+
   position: relative;
   font-family: "Cairo", sans-serif;
   background: #fafafa;
@@ -31,11 +33,12 @@
 
 /* header */
 .header {
-  position: absolute;
-  top: 120px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+
+  margin-bottom: 40px; /* 👈 مسافة بينه وبين الكارد */
+
   z-index: 2;
   color: #287CA1;
 }
@@ -59,14 +62,17 @@
 .card {
   position: relative;
   z-index: 2;
-  
-  width:600px;
-  height: 540px;
-  background: hwb(0 100% 0% 0.8);
+
+  width: 600px;
+  min-height: 540px;
+
+  background: rgba(255, 255, 255, 0.8);
   border-radius: 18px;
-  padding: 60px 25px;
+
+  padding: 45px 35px;
+
   text-align: center;
- 
+
   border: 1px solid rgba(92, 118, 129, 0.5);
   box-shadow: 0 12px 30px rgba(92, 118, 129, 0.2);
 }
@@ -87,16 +93,22 @@
 
 
 .info {
-   font-weight: 700;
+  font-weight: 700;
   display: flex;
   flex-direction: column;
-  
-  text-align:center;
+
+  gap: 18px; /* 👈 مسافة بين كل سطر */
+
+  text-align: right;
   font-size: 24px;
-  /* line-height: 25px; */
-  color:#2D7FA3;
-  
-  
+  color: #2D7FA3;
+
+  margin-top: 35px;
+}
+
+.info p {
+  margin: 0;
+  line-height: 1.8;
 }
 
 .info div {
@@ -110,8 +122,9 @@
 
 /* success */
 .successBox {
-  margin-top: 25px;
+  margin-top: 35px;
   text-align: center;
+  z-index: 2;
 }
 
 .icon {
@@ -136,11 +149,26 @@
 
 /* responsive */
 @media (max-width: 600px) {
+  .page {
+    padding: 100px 15px 40px;
+  }
+
   .card {
-    padding: 20px;
+    width: 100%;
+    padding: 30px 20px;
+    min-height: auto;
   }
 
   .subtitle {
-    font-size: 1.2rem;
+    font-size: 1.4rem;
+  }
+
+  .info {
+    font-size: 18px;
+  }
+
+  .logo {
+    width: 55px;
+    height: 55px;
   }
 }
